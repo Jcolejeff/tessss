@@ -1,0 +1,144 @@
+<div class="canvas-container">
+  @if (activePage(); as page) {
+    <div class="page-header">
+      <h1 class="page-header__title">{{ page.title }}</h1>
+      <span class="page-header__id">ID: {{ page.id }}</span>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <mat-icon class="empty-state__icon">touch_app</mat-icon>
+      <p class="empty-state__text">Select a page from the timeline to edit</p>
+    </div>
+  }
+
+  <div class="blocks-list">
+    @for (block of blocks(); track block.id) {
+      <div class="block-card" 
+           [class.block-card--selected]="activeBlockId() === block.id"
+           (click)="selectBlock(block.id)">
+        
+        <div class="block-card__actions">
+          <button mat-icon-button color="warn" (click)="deleteBlock(block.id, $event)">
+            <mat-icon>delete</mat-icon>
+          </button>
+          <button mat-icon-button class="drag-handle">
+            <mat-icon>drag_indicator</mat-icon>
+          </button>
+        </div>
+
+        <div class="block-card__content">
+          <label class="block-card__label">
+            <app-inline-edit 
+              [value]="block.content.label" 
+              (valueChange)="updateBlockLabel(block.id, $event)">
+            </app-inline-edit>
+            
+            @if (isRequired(block)) {
+              <span class="block-card__required-mark">*</span>
+            }
+          </label>
+
+          @if (block.content.description) {
+            <p class="block-card__description">{{ block.content.description }}</p>
+          }
+
+          @switch (block.type) {
+            @case ('short_text') {
+              <input type="text" class="mock-input" [placeholder]="getInputProps(block).placeholder || 'Type here...'" disabled>
+            }
+            @case ('long_text') {
+              <textarea rows="8" cols="6" class="mock-textarea" [placeholder]="getInputProps(block).placeholder || 'Type long answer here...'" disabled></textarea>
+            }
+            @case ('email') {
+              <div class="mock-input-wrapper">
+                <input type="email" class="mock-input" placeholder="name@example.com" disabled>
+              </div>
+            }
+            @case ('phone_number') {
+              <div class="mock-input-wrapper">
+                <input type="tel" class="mock-input" placeholder="+234 ..." disabled>
+              </div>
+            }
+            @case ('number') {
+              <input type="number" class="mock-input" placeholder="0" disabled>
+            }
+            @case ('date') {
+              <div class="mock-input-wrapper" style="display: flex; align-items: center; gap: 8px;">
+                <input type="text" class="mock-input" placeholder="Select Date" disabled>
+                <mat-icon class="mock-input-icon">calendar_today</mat-icon>
+              </div>
+            }
+            @case ('dropdown') {
+              <div class="mock-dropdown">
+                <span>Select an option...</span>
+                <mat-icon>expand_more</mat-icon>
+              </div>
+            }
+            @case ('time') {
+              <div class="mock-input-wrapper" style="display: flex; align-items: center; gap: 8px;">
+                <input type="text" class="mock-input" placeholder="00:00 AM" disabled>
+                <mat-icon class="mock-input-icon">schedule</mat-icon>
+              </div>
+            }
+
+            @case ('radio_boxes') {
+              <div class="mock-selection-group">
+                @for (choice of getSelectionProps(block).choices; track choice.id) {
+                  <div class="mock-selection-option">
+                    <span class="mock-radio-circle"></span> <span class="mock-option-label">{{ choice.label }}</span>
+                  </div>
+                }
+              </div>
+            }
+
+            @case ('checkboxes') {
+              <div class="mock-selection-group">
+                @for (choice of getSelectionProps(block).choices; track choice.id) {
+                  <div class="mock-selection-option">
+                    <span class="mock-checkbox-square"></span> <span class="mock-option-label">{{ choice.label }}</span>
+                  </div>
+                }
+              </div>
+            }
+
+            @case ('file_upload') {
+              <div class="mock-file-upload">
+                <mat-icon>cloud_upload</mat-icon>
+                <span>Click or drag file to upload</span>
+              </div>
+            }
+
+
+            @case ('welcome_screen') {
+              <div class="mock-cosmetic-footer">
+                <button mat-flat-button color="primary">
+                  {{ getWelcomeProps(block).buttonText || 'Start' }}
+                </button>
+              </div>
+            }
+            @case ('thank_you_screen') {
+              <div class="mock-cosmetic-center">
+                <mat-icon class="mock-large-icon">celebration</mat-icon>
+                <p>Thank you for your time!</p>
+              </div>
+            }
+
+            @default {
+              <div class="unknown-block">
+                <strong>{{ block.type }}</strong>
+                <p>Preview not available</p>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    @if (activePage() && blocks().length === 0) {
+      <div class="empty-page">
+        <p>This page is empty.</p>
+        <button mat-stroked-button color="primary">Add a Question</button>
+      </div>
+    }
+  </div>
+</div>

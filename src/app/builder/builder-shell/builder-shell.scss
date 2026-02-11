@@ -1,0 +1,78 @@
+.builder-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+.header {
+  height: 64px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+
+  .branding {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 24px;
+    font-weight: 500;
+  }
+
+  .form-title {
+    font-size: 16px;
+    opacity: 0.9;
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    border-radius: 4px;
+    
+    &:hover {
+      background: rgba(255,255,255,0.1);
+      cursor: pointer;
+    }
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .save-btn {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+    margin-left: 8px;
+  }
+}
+
+.workspace {
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 280px; 
+  background: white;
+  border-right: 1px solid #e0e0e0;
+  
+  &.right-panel {
+    width: 320px;
+    border-left: 1px solid #e0e0e0;
+    border-right: none;
+  }
+}
+
+.canvas-area {
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+  overflow: auto;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  max-width: 800px;
+  min-height: 100%;
+  padding-bottom: 100px;
+}

@@ -1,0 +1,57 @@
+<div class="timeline-container">
+  
+  <div class="timeline-header">
+    <span class="label">Structure</span>
+    <button mat-icon-button color="primary" (click)="onAddPage()" title="Add Page">
+      <mat-icon>post_add</mat-icon>
+    </button>
+  </div>
+
+  <div cdkDropList 
+       [cdkDropListData]="pages()" 
+       (cdkDropListDropped)="dropPage($event)" 
+       class="page-list">
+
+    @for (page of pages(); track page.id) {
+      
+      <div cdkDrag class="page-item" 
+           [class.active]="activePageId() === page.id"
+           (click)="selectPage(page.id, $event)">
+        
+        <div class="page-header">
+          <mat-icon class="drag-handle" cdkDragHandle>drag_indicator</mat-icon>
+          <span class="page-title">{{ page.title }}</span>
+          <button mat-icon-button class="add-block-btn" (click)="onAddBlock(page.id, $event)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+<div cdkDropList 
+             class="block-list"
+             [id]="page.id"
+             [cdkDropListData]="page.blockIds"
+             [cdkDropListConnectedTo]="allPageIds()" 
+             (cdkDropListDropped)="dropBlock($event, page.id)">
+
+@for (block of getBlocksForPage(page.blockIds); track block.id) {            <div cdkDrag class="block-item"
+                 [class.active]="activeBlockId() === block.id"
+                 (click)="selectBlock(block.id, page.id, $event)">
+              
+              <mat-icon class="block-icon">{{ getIconForType(block.type) }}</mat-icon>
+              <span class="block-label">{{ block.content.label }}</span>
+              
+            </div>
+          }
+          
+          @if (page.blockIds.length === 0) {
+            <div class="empty-page-placeholder">
+              No blocks
+            </div>
+          }
+
+        </div>
+      </div>
+
+    }
+
+  </div>
+</div>

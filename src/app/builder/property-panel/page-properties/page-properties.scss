@@ -1,0 +1,64 @@
+.page-props {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 24px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--mat-sys-on-surface-variant);
+    letter-spacing: 0.5px;
+  }
+
+  &__id {
+    font-size: 11px;
+    font-family: monospace;
+    color: var(--mat-sys-outline);
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &--logic {
+      opacity: 0.7;
+    }
+  }
+
+  &__logic-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    mat-icon {
+      font-size: 20px;
+      color: var(--mat-sys-primary);
+    }
+  }
+
+  &__help-text {
+    font-size: 12px;
+    color: var(--mat-sys-on-surface-variant);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  &__field {
+    width: 100%;
+  }
+}

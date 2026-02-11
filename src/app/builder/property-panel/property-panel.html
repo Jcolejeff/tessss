@@ -1,0 +1,14 @@
+<div class="property-panel">
+  @if (activeBlock(); as block) {
+    <app-block-properties [block]="block"></app-block-properties>
+  } 
+  @else if (activePage(); as page) {
+    <app-page-properties [page]="page"></app-page-properties>
+  } 
+  @else {
+    <div class="property-panel__empty">
+      <mat-icon>info</mat-icon>
+      <p>Select an element to edit its properties.</p>
+    </div>
+  }
+</div>

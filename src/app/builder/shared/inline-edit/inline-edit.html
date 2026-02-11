@@ -1,0 +1,23 @@
+<div class="inline-edit">
+  @if (isEditing()) {
+    <input 
+      #inputRef
+      type="text" 
+      class="inline-edit__input"
+      [ngModel]="value()" 
+      (ngModelChange)="value.set($event)"
+      (blur)="save($event)" 
+      (keydown.enter)="save($event)"
+      (keydown.escape)="cancel($event)"
+      (click)="$event.stopPropagation()"
+    />
+  } @else {
+    <span 
+      class="inline-edit__text" 
+      [class.inline-edit__text--empty]="!value()"
+      (click)="enableEdit($event)"
+      title="Click to edit">
+      {{ value() || placeholder() }}
+    </span>
+  }
+</div>

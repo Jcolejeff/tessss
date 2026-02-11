@@ -1,0 +1,47 @@
+.block-props {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 24px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--mat-sys-on-surface-variant);
+    letter-spacing: 0.5px;
+  }
+
+  &__type {
+    font-size: 11px;
+    font-family: monospace;
+    color: var(--mat-sys-primary);
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  &__field {
+    width: 100%;
+  }
+
+  &__toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__toggle-label {
+    font-size: 14px;
+    color: var(--mat-sys-on-surface);
+  }
+}

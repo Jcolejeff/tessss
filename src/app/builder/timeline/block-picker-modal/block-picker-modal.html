@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Add a Block</h2>
+
+<mat-dialog-content class="block-picker">
+  @for (cat of categories; track cat.name) {
+    <div class="block-picker__category">
+      <h3 class="block-picker__category-title">{{ cat.name }}</h3>
+      
+      <div class="block-picker__grid">
+        @for (typeKey of cat.keys; track typeKey) {
+          @if (definitions[typeKey]; as def) {
+            <div class="block-picker__item" (click)="selectType(def.type)">
+              <mat-icon>{{ def.icon }}</mat-icon>
+              <span>{{ def.label }}</span>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

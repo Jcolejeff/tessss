@@ -1,0 +1,78 @@
+<div class="block-props" [formGroup]="form">
+  <header class="block-props__header">
+    <div class="block-props__type-selector">
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-select [value]="block().type" (selectionChange)="changeType($event.value)">
+          @for (def of definitionsArray(); track def.type) {
+            <mat-option [value]="def.type">
+              <mat-icon>{{ def.icon }}</mat-icon> 
+              {{ def.label }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </header>
+
+  <section class="block-props__section">
+    <mat-form-field appearance="outline" class="block-props__field">
+      <mat-label>Question Label</mat-label>
+      <input matInput formControlName="label">
+    </mat-form-field>
+
+    @if (block().type !== 'welcome_screen' && block().type !== 'thank_you_screen') {
+      <mat-form-field appearance="outline" class="block-props__field">
+        <mat-label>Placeholder</mat-label>
+        <input matInput formControlName="placeholder">
+      </mat-form-field>
+    }
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="block-props__section">
+    <div class="block-props__toggle-row">
+      <span class="block-props__toggle-label">Required Field</span>
+      <mat-slide-toggle color="primary" formControlName="required"></mat-slide-toggle>
+    </div>
+  </section>
+
+  @if (block().type === 'radio_boxes' || block().type === 'checkboxes' || block().type === 'dropdown') {
+    <mat-divider></mat-divider>
+    
+    <section class="block-props__section">
+      <div class="block-props__section-header">
+        <h3 class="block-props__subtitle">Answer Choices</h3>
+        <button mat-button color="primary" (click)="addChoice()">
+          <mat-icon>add</mat-icon> Add Choice
+        </button>
+      </div>
+
+      <div formArrayName="choices" class="block-props__choices-list">
+        @for (choice of choicesArray.controls; track choice.value.id; let i = $index) {
+          <div [formGroupName]="i" class="block-props__choice-item">
+            <mat-icon class="block-props__drag-handle">drag_indicator</mat-icon>
+            
+            <mat-form-field appearance="outline" class="block-props__choice-input">
+              <input matInput formControlName="label" placeholder="Option Label">
+            </mat-form-field>
+
+            <button mat-icon-button color="warn" (click)="removeChoice(i)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (block().type === 'welcome_screen') {
+    <mat-divider></mat-divider>
+    <section class="block-props__section">
+      <mat-form-field appearance="outline" class="block-props__field">
+        <mat-label>Button Text</mat-label>
+        <input matInput formControlName="buttonText">
+      </mat-form-field>
+    </section>
+  }
+</div>

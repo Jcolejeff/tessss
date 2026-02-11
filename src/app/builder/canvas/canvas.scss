@@ -1,0 +1,124 @@
+.canvas-container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px 100px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+  &__title { font-size: 28px; font-weight: 700; color: var(--mat-sys-on-surface); margin: 0; }
+  &__id { font-size: 10px; color: var(--mat-sys-outline); font-family: monospace; }
+}
+
+.block-card {
+  position: relative;
+  background: var(--mat-sys-surface);
+  border: 1.5px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &--selected {
+    border-color: var(--mat-sys-primary);
+    background: var(--mat-sys-surface-container-low);
+  }
+
+  &__actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+  }
+
+  &:hover &__actions { opacity: 1; }
+
+  &__label {
+    display: flex;
+    font-weight: 600;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+}
+
+.mock-input, .mock-textarea {
+  width: 95%;
+  padding: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container-lowest);
+  font-family: inherit;
+}
+
+.mock-selection-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mock-selection-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+
+  .mock-radio-circle {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--mat-sys-primary);
+    border-radius: 50%;
+  }
+}
+
+.mock-yes-no-group {
+  display: flex;
+  gap: 12px;
+  .mock-btn-half {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    border: 1.5px solid var(--mat-sys-primary);
+    border-radius: 8px;
+    color: var(--mat-sys-primary);
+    font-weight: 600;
+  }
+}
+
+.mock-file-upload {
+  border: 2px dashed var(--mat-sys-outline-variant);
+  padding: 30px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--mat-sys-primary-fixed);
+}
+
+.mock-cosmetic-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+  .mock-large-icon { font-size: 64px; width: 64px; height: 64px; margin-bottom: 16px; color: var(--mat-sys-primary); }
+}.mock-checkbox-square {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--mat-sys-primary);
+  border-radius: 4px; 
+  background: var(--mat-sys-surface-container-lowest);
+}
+
+.mock-radio-circle {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--mat-sys-primary);
+  border-radius: 50%;
+  background: var(--mat-sys-surface-container-lowest);
+}
