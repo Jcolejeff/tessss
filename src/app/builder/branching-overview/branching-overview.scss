@@ -1,0 +1,223 @@
+.flow {
+  &__alert {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+
+    > mat-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    p {
+      margin: 4px 0 0;
+    }
+
+    strong {
+      display: block;
+    }
+
+    &--error {
+      background: color-mix(in srgb, var(--mat-sys-error) 12%, transparent);
+      color: var(--mat-sys-error);
+
+      mat-icon {
+        color: var(--mat-sys-error);
+      }
+    }
+
+    &--warning {
+      background: color-mix(in srgb, #f59e0b 12%, transparent);
+      color: #92400e;
+
+      mat-icon {
+        color: #f59e0b;
+      }
+    }
+
+    &--success {
+      background: color-mix(in srgb, #10b981 12%, transparent);
+      color: #065f46;
+      align-items: center;
+
+      mat-icon {
+        color: #10b981;
+      }
+    }
+  }
+
+  &__cycle-path {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  &__cycle-node {
+    padding: 2px 8px;
+    background: color-mix(in srgb, var(--mat-sys-error) 20%, transparent);
+    border-radius: 4px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  &__cycle-arrow {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+
+  // ===========================
+  // FLOW GRAPH
+  // ===========================
+
+  &__graph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 16px;
+  }
+
+  &__node {
+    width: 94%;
+    background: var(--mat-sys-surface-container);
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+
+    &--first {
+      border-top: 3px solid var(--mat-sys-primary);
+    }
+
+    &--logic {
+      border-color: var(--mat-sys-primary);
+    }
+
+    &--cycle {
+      border-color: var(--mat-sys-error);
+      background: color-mix(in srgb, var(--mat-sys-error) 6%, var(--mat-sys-surface-container));
+    }
+  }
+
+  &__node-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__node-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__node-title {
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+    min-width: 0;
+    color: var(--mat-sys-on-surface);
+    overflow-wrap: anywhere;
+  }
+
+  &__node-logic-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: var(--mat-sys-primary);
+  }
+
+  &__node-error-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: var(--mat-sys-error);
+  }
+
+  // ===========================
+  // EDGES
+  // ===========================
+
+  &__edges {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  &__edge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    &--rule {
+      background: color-mix(in srgb, var(--mat-sys-primary) 8%, transparent);
+      color: var(--mat-sys-primary);
+    }
+
+    &--fallback {
+      background: color-mix(in srgb, #f59e0b 8%, transparent);
+      color: #92400e;
+    }
+
+    &--sequential {
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+
+  &__edge-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &__edge-label {
+    font-weight: 500;
+    min-width: 60px;
+  }
+
+  &__edge-arrow {
+    opacity: 0.5;
+  }
+
+  &__edge-target {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  // ===========================
+  // CONNECTOR
+  // ===========================
+
+  &__connector {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+  }
+
+  &__connector-line {
+    width: 2px;
+    height: 20px;
+    background: var(--mat-sys-outline-variant);
+  }
+}

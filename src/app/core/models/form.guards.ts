@@ -1,22 +1,29 @@
-import { FormBlock, SelectionProperties, BaseProperties } from './form.schema';
+import { FormBlock, SelectionProperties, InputProperties } from './form.schema';
 
 /**
  * Narrowing Type Guard for Selection-based blocks.
- * Covers: 'multiple_choice', 'dropdown', 'yes_no'.
- * This allows safe access to 'block.properties.choices' in templates.
+ * Uses the `kind` discriminant for compile-time narrowing.
  */
 export function isSelectionBlock(
   block: FormBlock,
 ): block is FormBlock & { properties: SelectionProperties } {
-  const selectionTypes = ['multiple_choice', 'dropdown', 'yes_no'];
-  return selectionTypes.includes(block.type);
+  return block.properties.kind === 'selection';
+}
+
+/**
+ * Narrowing Type Guard for Input-based blocks.
+ * Uses the `kind` discriminant for compile-time narrowing.
+ */
+export function isInputBlock(
+  block: FormBlock,
+): block is FormBlock & { properties: InputProperties } {
+  return block.properties.kind === 'input';
 }
 
 /**
  * Helper to safely check 'required' status.
- * Since all properties in the union now derive from BaseProperties,
- * we use a safe cast to access the shared 'required' field.
+ * All property variants include `required`, so no cast needed.
  */
 export function isBlockRequired(block: FormBlock): boolean {
-  return (block.properties as BaseProperties).required ?? false;
+  return block.properties.required ?? false;
 }

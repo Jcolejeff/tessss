@@ -1,0 +1,13 @@
+@if (block().type === 'long_text') {
+  <textarea rows="8" cols="6"
+    class="mock-textarea"
+    [placeholder]="getPlaceholder()"
+    disabled></textarea>
+} @else {
+  <div class="mock-input-wrapper">
+    <input [type]="getInputType()"
+           class="mock-input"
+           [placeholder]="getPlaceholder()"
+           disabled>
+  </div>
+}

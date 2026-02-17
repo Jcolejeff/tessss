@@ -1,39 +1,60 @@
 <div class="builder-container">
-  
-  <mat-toolbar color="primary" class="header">
-    <div class="branding">
-      <mat-icon>build_circle</mat-icon>
-      <span>Evona Form Builder</span>
+
+  <div class="action-bar">
+    <div class="action-bar__left">
+      <a routerLink="/" class="action-bar__breadcrumb">
+        <mat-icon class="action-bar__breadcrumb-icon">arrow_back</mat-icon>
+        My Forms
+      </a>
+      <span class="action-bar__divider">/</span>
+      <span class="action-bar__form-title">{{ form().title }}</span>
     </div>
 
-    <!-- <span class="form-title">{{ form().title }}</span> -->
-    
-    <span class="spacer"></span>
+    <div class="action-bar__right">
+      <a mat-icon-button
+         [routerLink]="['/preview', form().id]"
+         target="_blank"
+         title="Preview Form">
+        <mat-icon>visibility</mat-icon>
+      </a>
+      <button mat-icon-button (click)="openBranchingOverview()" title="Flow Overview">
+        <mat-icon>account_tree</mat-icon>
+      </button>
+      <span class="save-status">
+        @switch (saveStatus()) {
+          @case ('saving') {
+            <mat-icon class="save-status__icon save-status__icon--saving">sync</mat-icon>
+            <span class="save-status__text">Saving...</span>
+          }
+          @case ('saved') {
+            <mat-icon class="save-status__icon save-status__icon--saved">cloud_done</mat-icon>
+            <span class="save-status__text">Saved</span>
+          }
+          @case ('error') {
+            <mat-icon class="save-status__icon save-status__icon--error">cloud_off</mat-icon>
+            <span class="save-status__text">Save failed</span>
+          }
+        }
+      </span>
+      <button mat-icon-button (click)="openSettings()" title="Form Settings">
+        <mat-icon>settings</mat-icon>
+      </button>
+    </div>
+  </div>
 
-    <button mat-icon-button title="Preview">
-      <mat-icon>visibility</mat-icon>
-    </button>
-    <button mat-stroked-button (click)="saveForm()" class="save-btn">
-      <mat-icon>save</mat-icon>
-      Save
-    </button>
-  </mat-toolbar>
-
-  <mat-sidenav-container class="workspace">
-    
-    <mat-sidenav mode="side" opened position="start" class="sidebar left-panel">
+  <div class="workspace">
+    <aside class="sidebar left-panel">
       <app-timeline></app-timeline>
-    </mat-sidenav>
+    </aside>
 
-    <mat-sidenav-content class="canvas-area">
+    <main class="canvas-area">
       <div class="canvas-wrapper">
         <app-canvas></app-canvas>
       </div>
-    </mat-sidenav-content>
+    </main>
 
-    <mat-sidenav mode="side" opened position="end" class="sidebar right-panel">
+    <aside class="sidebar right-panel">
       <app-property-panel></app-property-panel>
-    </mat-sidenav>
-
-  </mat-sidenav-container>
+    </aside>
+  </div>
 </div>

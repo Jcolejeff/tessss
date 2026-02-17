@@ -1,4 +1,13 @@
-<h2 mat-dialog-title>Add a Block</h2>
+<div class="dialog-title">
+  <div>
+    <mat-icon>widgets</mat-icon>
+    <h4>Add a Block</h4>
+  </div>
+  <button mat-icon-button mat-dialog-close matTooltip="Close">
+    <mat-icon>close</mat-icon>
+    <span class="cdk-visually-hidden">Close</span>
+  </button>
+</div>
 
 <mat-dialog-content class="block-picker">
   @for (cat of categories; track cat.name) {

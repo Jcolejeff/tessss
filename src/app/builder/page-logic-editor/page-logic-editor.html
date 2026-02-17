@@ -1,0 +1,214 @@
+<div class="dialog-title">
+  <div>
+    <mat-icon>alt_route</mat-icon>
+    <h4>Page Logic Rules</h4>
+  </div>
+  <button mat-icon-button (click)="cancel()" matTooltip="Close">
+    <mat-icon>close</mat-icon>
+    <span class="cdk-visually-hidden">Close</span>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <p class="logic-editor__description">
+    Define rules to control where users go after completing this page.
+    Rules are evaluated in order — the first matching rule wins.
+  </p>
+
+  @if (loopWarning(); as warning) {
+    <div class="logic-editor__warning">
+      <mat-icon>warning</mat-icon>
+      <div>
+        <span>{{ warning.message }}</span>
+        <div class="logic-editor__cycle-path">
+          @for (title of warning.path; track $index; let last = $last) {
+            <span class="logic-editor__cycle-node">{{ title }}</span>
+            @if (!last) {
+              <mat-icon class="logic-editor__cycle-arrow">arrow_forward</mat-icon>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (hasRules()) {
+    <mat-accordion class="logic-editor__rules">
+      @for (rule of rules(); track rule.id; let i = $index) {
+        <mat-expansion-panel
+          [expanded]="expandedRuleId() === rule.id"
+          (opened)="expandedRuleId.set(rule.id)"
+          (closed)="expandedRuleId() === rule.id ? expandedRuleId.set(null) : null">
+
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <span class="logic-editor__rule-number">Rule {{ i + 1 }}</span>
+            </mat-panel-title>
+            <mat-panel-description>
+              @if (rule.conditions.length > 0 && rule.conditions[0].triggerBlockId) {
+                {{ rule.conditions.length }} condition{{ rule.conditions.length > 1 ? 's' : '' }}
+                @if (rule.destinationPageId) {
+                  &rarr; {{ getPageTitle(rule.destinationPageId) }}
+                }
+              } @else {
+                Not configured
+              }
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <!-- Panel toolbar: delete rule -->
+          <div class="logic-editor__rule-toolbar">
+            <button mat-icon-button
+                    (click)="removeRule(rule.id)"
+                    matTooltip="Remove rule"
+                    aria-label="Remove rule">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+
+          <div class="logic-editor__rule-body">
+            <!-- CONDITIONS -->
+            @for (condition of rule.conditions; track condition.id; let j = $index) {
+              <!-- AND/OR separator between conditions -->
+              @if (j > 0) {
+                <div class="logic-editor__operator-row">
+                  <mat-button-toggle-group
+                    [value]="rule.groupOperator"
+                    (change)="toggleGroupOperator(rule.id, $event.value)"
+                    aria-label="Condition join operator">
+                    <mat-button-toggle value="and">AND</mat-button-toggle>
+                    <mat-button-toggle value="or">OR</mat-button-toggle>
+                  </mat-button-toggle-group>
+                </div>
+              }
+
+              <div class="logic-editor__condition">
+                <!-- IF: Select trigger block -->
+                <div class="logic-editor__row">
+                  <span class="logic-editor__label">If</span>
+                  <mat-form-field appearance="outline" class="logic-editor__field">
+                    <mat-label>Block</mat-label>
+                    <mat-select [value]="condition.triggerBlockId"
+                                (selectionChange)="updateCondition(rule.id, condition.id, { triggerBlockId: $event.value })">
+                      @for (block of availableBlocks(); track block.id) {
+                        <mat-option [value]="block.id">{{ block.content.label }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <!-- OPERATOR -->
+                <div class="logic-editor__row">
+                  <mat-form-field appearance="outline" class="logic-editor__field">
+                    <mat-label>Condition</mat-label>
+                    <mat-select [value]="condition.operator"
+                                (selectionChange)="updateCondition(rule.id, condition.id, { operator: $event.value })">
+                      @for (op of operatorOptions; track op.value) {
+                        <mat-option [value]="op.value">{{ op.label }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <!-- VALUE (conditional) -->
+                @if (operatorRequiresValue(condition.operator)) {
+                  <div class="logic-editor__row">
+                    <mat-form-field appearance="outline" class="logic-editor__field">
+                      <mat-label>Value</mat-label>
+                      <input matInput
+                             [value]="condition.value"
+                             (input)="onConditionValueInput(rule.id, condition.id, $event)"
+                             placeholder="Enter value">
+                    </mat-form-field>
+                  </div>
+                }
+
+                <!-- Remove condition (only if more than one) -->
+                @if (rule.conditions.length > 1) {
+                  <button mat-icon-button
+                          class="logic-editor__remove-condition"
+                          (click)="removeCondition(rule.id, condition.id)"
+                          aria-label="Remove condition">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                }
+              </div>
+            }
+
+            <!-- Add condition button -->
+            <button mat-button
+                    class="logic-editor__add-condition-btn"
+                    (click)="addCondition(rule.id)">
+              <mat-icon>add</mat-icon>
+              Add Condition
+            </button>
+
+            <mat-divider></mat-divider>
+
+            <!-- THEN: Select destination page -->
+            <div class="logic-editor__row">
+              <span class="logic-editor__label">Then go to</span>
+              <mat-form-field appearance="outline" class="logic-editor__field">
+                <mat-label>Destination Page</mat-label>
+                <mat-select [value]="rule.destinationPageId"
+                            (selectionChange)="updateRuleDestination(rule.id, $event.value)">
+                  @for (page of destinationPages(); track page.id) {
+                    <mat-option [value]="page.id">{{ page.title }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  } @else {
+    <div class="logic-editor__empty">
+      <mat-icon>rule</mat-icon>
+      <p>No rules configured yet.</p>
+      <p class="logic-editor__empty-sub">
+        Add a rule to control page navigation based on user answers.
+      </p>
+    </div>
+  }
+
+  <button mat-stroked-button
+          class="logic-editor__add-btn"
+          (click)="addRule()">
+    <mat-icon>add</mat-icon>
+    Add Rule
+  </button>
+
+  <mat-divider></mat-divider>
+
+  <!-- FALLBACK -->
+  <div class="logic-editor__fallback">
+    <div class="logic-editor__fallback-header">
+      <mat-icon>arrow_forward</mat-icon>
+      <span>Default Destination</span>
+    </div>
+    <p class="logic-editor__help-text">
+      If no rules match, go to this page (or the next page in order).
+    </p>
+    <mat-form-field appearance="outline" class="logic-editor__field">
+      <mat-label>Fallback Page</mat-label>
+      <mat-select [value]="fallbackPageId()"
+                  (selectionChange)="onFallbackChange($event.value)">
+        <mat-option value="">Next page in order</mat-option>
+        @for (page of destinationPages(); track page.id) {
+          <mat-option [value]="page.id">{{ page.title }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-flat-button
+          color="primary"
+          (click)="save()"
+          [disabled]="!canSave() || loopWarning()">
+    Save Rules
+  </button>
+</mat-dialog-actions>

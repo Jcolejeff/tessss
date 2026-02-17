@@ -1,0 +1,64 @@
+.block-runner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.3s ease-out;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__label {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--mat-sys-on-surface);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    overflow-wrap: anywhere;
+
+    &.required .required-star {
+      color: var(--mat-sys-error);
+    }
+  }
+
+  &__control {
+    width: 100%;
+  }
+}
+
+.w-full {
+  width: 100%;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.radio-item {
+  // Increase readability
+}
+
+.error-text {
+  color: var(--mat-sys-error);
+  font-size: 12px;
+  margin-top: 4px;
+  margin-left: 16px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

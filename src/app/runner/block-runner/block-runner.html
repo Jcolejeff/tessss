@@ -1,0 +1,137 @@
+<div class="block-runner" [formGroup]="formGroup()">
+
+  <div class="block-runner__header">
+    <label class="block-runner__label" [class.required]="isRequired()">
+      {{ block().content.label }}
+      @if(isRequired()) { <span class="required-star">*</span> }
+    </label>
+  </div>
+
+  <div class="block-runner__control">
+
+    @switch (block().type) {
+
+      @case ('short_text') {
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput
+                 [formControlName]="block().id"
+                 [placeholder]="inputProps().placeholder || ''">
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>This field is required</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('email') {
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput type="email"
+                 [formControlName]="block().id"
+                 [placeholder]="inputProps().placeholder || 'name@example.com'">
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>Please enter a valid email</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('phone_number') {
+         <mat-form-field appearance="outline" class="w-full">
+          <mat-icon matPrefix>phone</mat-icon>
+          <input matInput type="tel"
+                 [formControlName]="block().id"
+                 [placeholder]="inputProps().placeholder || ''">
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>This field is required</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('long_text') {
+        <mat-form-field appearance="outline" class="w-full">
+          <textarea matInput
+                    rows="4"
+                    [formControlName]="block().id"
+                    [placeholder]="inputProps().placeholder || ''"></textarea>
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>This field is required</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('number') {
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput type="number"
+                 [formControlName]="block().id"
+                 [placeholder]="inputProps().placeholder || ''">
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>This field is required</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      @case ('radio_boxes') {
+        <mat-radio-group [formControlName]="block().id" class="radio-group">
+          @for (choice of selectionProps().choices; track choice.id) {
+            <mat-radio-button [value]="choice.label" class="radio-item">
+              {{ choice.label }}
+            </mat-radio-button>
+          }
+        </mat-radio-group>
+        @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+          <div class="error-text">Please make a selection</div>
+        }
+      }
+
+      @case ('dropdown') {
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-select [formControlName]="block().id" placeholder="Select an option">
+             @for (choice of selectionProps().choices; track choice.id) {
+               <mat-option [value]="choice.label">{{ choice.label }}</mat-option>
+             }
+          </mat-select>
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>Please make a selection</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      @case ('checkboxes') {
+        <div class="checkbox-group">
+           @for (choice of selectionProps().choices; track choice.id) {
+             <mat-checkbox
+               [checked]="isCheckboxSelected(choice.label)"
+               (change)="onCheckboxToggle(choice.label, $event.checked)">
+               {{ choice.label }}
+             </mat-checkbox>
+           }
+        </div>
+        @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+          <div class="error-text">Please select at least one option</div>
+        }
+      }
+
+      @case ('date') {
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput [matDatepicker]="picker" [formControlName]="block().id" placeholder="Pick a date">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>Date is required</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('time') {
+        <mat-form-field appearance="outline" class="w-full">
+          <input matInput type="time" [formControlName]="block().id">
+           @if (formGroup().get(block().id)?.invalid && formGroup().get(block().id)?.touched) {
+            <mat-error>Time is required</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      @case ('form_notification') {
+         <!-- Just content, no input -->
+      }
+
+      @case ('file_upload') {
+        <input type="file">
+      }
+
+    }
+  </div>
+</div>

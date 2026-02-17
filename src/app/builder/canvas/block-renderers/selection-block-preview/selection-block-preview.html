@@ -1,0 +1,18 @@
+@switch (block().type) {
+  @case ('dropdown') {
+    <div class="mock-dropdown">
+      <span>Select an option...</span>
+      <mat-icon>expand_more</mat-icon>
+    </div>
+  }
+  @default {
+    <div class="mock-selection-group">
+      @for (choice of getChoices(); track choice.id) {
+        <div class="mock-selection-option">
+          <span [class]="block().type === 'checkboxes' ? 'mock-checkbox-square' : 'mock-radio-circle'"></span>
+          <span class="mock-option-label">{{ choice.label }}</span>
+        </div>
+      }
+    </div>
+  }
+}

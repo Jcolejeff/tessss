@@ -1,0 +1,14 @@
+.mock-input,
+.mock-textarea {
+  width: 95%;
+  padding: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container-lowest);
+  font-family: inherit;
+}
+
+.mock-input-wrapper {
+  display: flex;
+  align-items: center;
+}

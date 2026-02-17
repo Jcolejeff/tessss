@@ -9,13 +9,62 @@
 html {
   height: 100%;
   @include mat.theme((
-    color: (
-      primary: mat.$magenta-palette,
-      tertiary: mat.$violet-palette,
-    ),
     typography: Roboto,
     density: 0,
   ));
+
+  // Custom M3 color token overrides
+  --mat-sys-background: #FEF7FF;
+  --mat-sys-error: #B3261E;
+  --mat-sys-error-container: #F9DEDC;
+  --mat-sys-inverse-on-surface: #F5EFF7;
+  --mat-sys-inverse-primary: #D0BCFF;
+  --mat-sys-inverse-surface: #322F35;
+  --mat-sys-on-background: #1D1B20;
+  --mat-sys-on-error: #FFFFFF;
+  --mat-sys-on-error-container: #410E0B;
+  --mat-sys-on-primary: #FFFFFF;
+  --mat-sys-on-primary-container: #21005D;
+  --mat-sys-on-primary-fixed: #21005D;
+  --mat-sys-on-primary-fixed-variant: #4F378B;
+  --mat-sys-on-secondary: #FFFFFF;
+  --mat-sys-on-secondary-container: #1D192B;
+  --mat-sys-on-secondary-fixed: #1D192B;
+  --mat-sys-on-secondary-fixed-variant: #4A4458;
+  --mat-sys-on-surface: #1D1B20;
+  --mat-sys-on-surface-variant: #49454F;
+  --mat-sys-on-tertiary: #FFFFFF;
+  --mat-sys-on-tertiary-container: #31111D;
+  --mat-sys-on-tertiary-fixed: #31111D;
+  --mat-sys-on-tertiary-fixed-variant: #633B48;
+  --mat-sys-outline: #79747E;
+  --mat-sys-outline-variant: #CAC4D0;
+  --mat-sys-primary: #65558F;
+  --mat-sys-primary-container: #EADDFF;
+  --mat-sys-primary-fixed: #EADDFF;
+  --mat-sys-primary-fixed-dim: #D0BCFF;
+  --mat-sys-scrim: #000000;
+  --mat-sys-secondary: #625B71;
+  --mat-sys-secondary-container: #E8DEF8;
+  --mat-sys-secondary-fixed: #E8DEF8;
+  --mat-sys-secondary-fixed-dim: #CCC2DC;
+  --mat-sys-shadow: #000000;
+  --mat-sys-surface: #FEF7FF;
+  --mat-sys-surface-bright: #FEF7FF;
+  --mat-sys-surface-container: #F3EDF7;
+  --mat-sys-surface-container-high: #ECE6F0;
+  --mat-sys-surface-container-highest: #E6E0E9;
+  --mat-sys-surface-container-low: #F7F2FA;
+  --mat-sys-surface-container-lowest: #FFFFFF;
+  --mat-sys-surface-dim: #DED8E1;
+  --mat-sys-surface-tint: #6750A4;
+  --mat-sys-surface-variant: #E7E0EC;
+  --mat-sys-tertiary: #7D5260;
+  --mat-sys-tertiary-container: #FFD8E4;
+  --mat-sys-tertiary-fixed: #FFD8E4;
+  --mat-sys-tertiary-fixed-dim: #EFB8C8;
+  --mat-sys-neutral-variant20: #322f3a;
+  --mat-sys-neutral10: #1c1b1b;
 }
 
 body {
@@ -35,4 +84,27 @@ body {
   margin: 0;
   height: 100%;
 }
-/* You can add global styles to this file, and also import other style files */
+// ===========================
+// Global dialog title styles
+// ===========================
+.dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  padding-top: 18px;
+  margin-inline: 20px;
+  border-bottom: 1px solid var(--mat-sys-surface-container-highest);
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h4 {
+      color: var(--mat-sys-on-surface-variant);
+      font: var(--mat-sys-title-medium);
+      margin: 0;
+    }
+  }
+}

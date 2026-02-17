@@ -1,28 +1,51 @@
-import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { BlockContent, BlockProperties, BlockType, PageLogicRouter } from '../../core/models/form.schema';
 import { FormStoreService } from '../../core/services/form-store.service';
 import { BlockPropertiesComponent } from './block-properties/block-properties';
 import { PagePropertiesComponent } from './page-properties/page-properties';
 
 @Component({
   selector: 'app-property-panel',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, MatIconModule, BlockPropertiesComponent, PagePropertiesComponent],
+  imports: [MatIconModule, BlockPropertiesComponent, PagePropertiesComponent],
   templateUrl: './property-panel.html',
   styleUrl: './property-panel.scss',
 })
 export class PropertyPanelComponent {
-  protected readonly _store = inject(FormStoreService);
+  private readonly _store = inject(FormStoreService);
 
-  /**
-   * Derived state: determines which property view to show. [cite: 38, 41, 42]
-   */
-  protected readonly activeBlock = computed(() => {
-    const id = this._store.activeBlockId();
-    return id ? this._store.blocksMap()[id] : null;
-  });
+  // ============================================
+  // STORE ACCESSORS
+  // ============================================
+  protected readonly activeBlock = this._store.activeBlock;
+  protected readonly activePage = this._store.activePage;
+  protected readonly pages = this._store.pages;
+  protected readonly blocksMap = this._store.blocksMap;
 
-  protected readonly activePage = computed(() => this._store.activePage());
+  // ============================================
+  // BLOCK EVENT HANDLERS
+  // ============================================
+  protected onBlockContentChanged(blockId: string, content: Partial<BlockContent>): void {
+    this._store.updateBlockContent(blockId, content);
+  }
+
+  protected onBlockPropertiesChanged(blockId: string, properties: Partial<BlockProperties>): void {
+    this._store.updateBlockProperties(blockId, properties);
+  }
+
+  protected onBlockTypeChanged(blockId: string, newType: BlockType): void {
+    this._store.changeBlockType(blockId, newType);
+  }
+
+  // ============================================
+  // PAGE EVENT HANDLERS
+  // ============================================
+  protected onPageTitleChanged(pageId: string, title: string): void {
+    this._store.updatePage(pageId, { title });
+  }
+
+  protected onPageLogicChanged(pageId: string, logic: PageLogicRouter | undefined): void {
+    this._store.updatePageLogic(pageId, logic);
+  }
 }

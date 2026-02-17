@@ -6,14 +6,14 @@ import {
   BlockProperties,
   InputProperties,
   SelectionProperties,
-  WelcomeScreenProperties,
+  FileUploadProperties,
+  CosmeticProperties,
 } from '../models/form.schema';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BlockFactoryService {
-
   /**
    * Creates a pristine Block instance with correct default properties for its type.
    */
@@ -24,7 +24,6 @@ export class BlockFactoryService {
       parentPageId,
       content: {
         label: this._getDefaultLabel(type),
-        description: '',
       },
       properties: this._getDefaultProperties(type),
     };
@@ -42,37 +41,55 @@ export class BlockFactoryService {
       checkboxes: 'Checkboxes',
       radio_boxes: 'Radio Boxes',
       time: 'Time',
-      welcome_screen: 'Welcome',
-      thank_you_screen: 'Thank You',
+      form_notification: 'Form Notification',
       file_upload: 'File Upload',
     };
     return labels[type] || 'New Block';
   }
 
   private _getDefaultProperties(type: BlockType): BlockProperties {
-    const base = { required: false };
+    // Input types — each gets a sensible default placeholder
+    const inputPlaceholders: Partial<Record<BlockType, string>> = {
+      short_text: 'Type here...',
+      long_text: 'Type your answer here...',
+      email: 'name@example.com',
+      phone_number: '+1 (555) 000-0000',
+      number: '0',
+      date: 'Select a date',
+      time: '',
+    };
 
-    // Grouping logic by property interface
-    if (['short_text', 'long_text', 'email', 'phone_number', 'number', 'date', 'file_upload'].includes(type)) {
-      return { ...base, placeholder: '' } as InputProperties;
+    if (type in inputPlaceholders) {
+      return {
+        kind: 'input',
+        required: false,
+        placeholder: inputPlaceholders[type] ?? '',
+      } satisfies InputProperties;
     }
 
-    if (['multiple_choice', 'dropdown', 'yes_no'].includes(type)) {
+    if (['radio_boxes', 'checkboxes', 'dropdown'].includes(type)) {
       return {
-        ...base,
-        allowMultipleSelection: false,
-        randomize: false,
+        kind: 'selection',
+        required: false,
+        allowMultipleSelection: type === 'checkboxes',
         choices: [
           { id: uuidv4(), label: 'Option 1', value: 'Option 1' },
           { id: uuidv4(), label: 'Option 2', value: 'Option 2' },
         ],
-      } as SelectionProperties;
+      } satisfies SelectionProperties;
     }
 
-    if (type === 'welcome_screen') {
-      return { ...base, buttonText: 'Start' } as WelcomeScreenProperties;
+    if (type === 'file_upload') {
+      return {
+        kind: 'file_upload',
+        required: false,
+      } satisfies FileUploadProperties;
     }
-  
-    return base;
+
+    // Cosmetic blocks (form_notification)
+    return {
+      kind: 'cosmetic',
+      required: false,
+    } satisfies CosmeticProperties;
   }
 }

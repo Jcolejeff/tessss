@@ -1,0 +1,36 @@
+<div class="dialog-title">
+  <div>
+    <mat-icon>settings</mat-icon>
+    <h4>Form Settings</h4>
+  </div>
+  <button mat-icon-button [mat-dialog-close]="null" matTooltip="Close">
+    <mat-icon>close</mat-icon>
+    <span class="cdk-visually-hidden">Close</span>
+  </button>
+</div>
+
+<mat-dialog-content class="settings-modal__content">
+  <mat-form-field appearance="outline" class="settings-modal__full-width">
+    <mat-label>Form Title</mat-label>
+    <input matInput [value]="title()" (input)="onTitleInput($event)" />
+  </mat-form-field>
+
+  <div class="settings-modal__option">
+    <div class="settings-modal__option-info">
+      <span class="settings-modal__option-label">Show Progress Bar</span>
+      <span class="settings-modal__option-description">
+        Display a progress bar at the top of the form
+      </span>
+    </div>
+    <mat-slide-toggle
+      [checked]="showProgressBar()"
+      (change)="showProgressBar.set($event.checked)">
+    </mat-slide-toggle>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()">Save</button>
+</mat-dialog-actions>

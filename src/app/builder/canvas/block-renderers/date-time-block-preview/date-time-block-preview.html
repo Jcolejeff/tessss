@@ -1,0 +1,9 @@
+<div class="mock-input-wrapper">
+  <input type="text"
+         class="mock-input"
+         [placeholder]="block().type === 'date' ? 'Select Date' : '00:00 AM'"
+         disabled>
+  <mat-icon class="mock-input-icon">
+    {{ block().type === 'date' ? 'calendar_today' : 'schedule' }}
+  </mat-icon>
+</div>

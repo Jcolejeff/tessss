@@ -4,8 +4,8 @@
       #inputRef
       type="text" 
       class="inline-edit__input"
-      [ngModel]="value()" 
-      (ngModelChange)="value.set($event)"
+      [value]="value()" 
+      (input)="value.set(inputRef.value)"
       (blur)="save($event)" 
       (keydown.enter)="save($event)"
       (keydown.escape)="cancel($event)"

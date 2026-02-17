@@ -1,0 +1,152 @@
+:host {
+  flex: 1;
+  overflow: hidden;
+}
+
+.form-list {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--mat-sys-surface-container-low);
+
+  &__body {
+    padding: 32px 20px;
+  }
+
+  &__title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--mat-sys-on-surface);
+    margin: 0;
+  }
+
+  &__create-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 64px 0;
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 14px;
+  }
+
+  &__spinner {
+    animation: spin 1.2s linear infinite;
+    color: var(--mat-sys-outline);
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--mat-sys-outline);
+  }
+
+  &__empty-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+}
+
+.form-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--mat-sys-surface);
+  border-radius: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--mat-sys-primary);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
+    transform: translateY(-1px);
+  }
+
+  &__icon-area {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--mat-sys-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    color: var(--mat-sys-primary);
+    font-size: 24px;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mat-sys-on-surface);
+    margin: 0 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &__stat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: var(--mat-sys-outline);
+  }
+
+  &__arrow {
+    color: var(--mat-sys-outline-variant);
+    transition: color 0.15s ease;
+  }
+
+  &:hover &__arrow {
+    color: var(--mat-sys-primary);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

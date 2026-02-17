@@ -21,18 +21,23 @@
         <div class="page-header">
           <mat-icon class="drag-handle" cdkDragHandle>drag_indicator</mat-icon>
           <span class="page-title">{{ page.title }}</span>
-          <button mat-icon-button class="add-block-btn" (click)="onAddBlock(page.id, $event)">
+          <button mat-icon-button class="add-block-btn" (click)="onAddBlock(page.id, $event)" title="Add block">
             <mat-icon>add</mat-icon>
           </button>
+          <button mat-icon-button class="delete-page-btn" (click)="onDeletePage(page.id, $event)" title="Delete page">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
         </div>
-<div cdkDropList 
+
+        <div cdkDropList 
              class="block-list"
              [id]="page.id"
              [cdkDropListData]="page.blockIds"
              [cdkDropListConnectedTo]="allPageIds()" 
              (cdkDropListDropped)="dropBlock($event, page.id)">
 
-@for (block of getBlocksForPage(page.blockIds); track block.id) {            <div cdkDrag class="block-item"
+          @for (block of getBlocksForPage(page.blockIds); track block.id) {
+            <div cdkDrag class="block-item"
                  [class.active]="activeBlockId() === block.id"
                  (click)="selectBlock(block.id, page.id, $event)">
               
@@ -44,14 +49,12 @@
           
           @if (page.blockIds.length === 0) {
             <div class="empty-page-placeholder">
-              No blocks
+              No blocks added yet
             </div>
           }
 
         </div>
       </div>
-
     }
-
   </div>
 </div>

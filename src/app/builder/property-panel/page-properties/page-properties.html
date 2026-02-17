@@ -1,28 +1,40 @@
-<div class="page-props" [formGroup]="form">
+<div class="page-props">
   <header class="page-props__header">
     <h2 class="page-props__title">Page Settings</h2>
-    <span class="page-props__id">ID: {{ page().id }}</span>
   </header>
 
   <section class="page-props__section">
     <mat-form-field appearance="outline" class="page-props__field">
       <mat-label>Section Title</mat-label>
-      <input matInput formControlName="title" placeholder="e.g. Contact Information">
+      <input matInput #titleInput
+             [value]="title()"
+             (input)="onTitleChange(titleInput.value)"
+             placeholder="e.g. Contact Information">
     </mat-form-field>
   </section>
 
   <mat-divider></mat-divider>
 
-  <section class="page-props__section page-props__section--logic">
+  <section class="page-props__section">
     <div class="page-props__logic-header">
       <mat-icon>alt_route</mat-icon>
-      <h3>Branching & Logic</h3>
+      <h3>Branching &amp; Logic</h3>
     </div>
     <p class="page-props__help-text">
-      Configure where users go after completing this page based on their answers[cite: 22, 23].
+      Configure where users go after completing this page based on their answers.
     </p>
-    <button mat-stroked-button color="primary" disabled>
-      <mat-icon>add</mat-icon> Add Logic Rule
+
+    @if (ruleCount() > 0) {
+      <div class="page-props__logic-badge">
+        <mat-icon>check_circle</mat-icon>
+        <span>{{ ruleCount() }} rule{{ ruleCount() > 1 ? 's' : '' }} configured</span>
+      </div>
+    }
+
+    <button mat-stroked-button
+            (click)="openLogicEditor()">
+      <mat-icon>{{ ruleCount() > 0 ? 'edit' : 'add' }}</mat-icon>
+      {{ ruleCount() > 0 ? 'Edit Logic Rules' : 'Add Logic Rule' }}
     </button>
   </section>
 </div>

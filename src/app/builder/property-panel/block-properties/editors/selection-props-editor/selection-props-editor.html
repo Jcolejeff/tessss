@@ -1,0 +1,47 @@
+@if (showMultipleToggle(block().type)) {
+  <section class="selection-editor__section">
+    <div class="selection-editor__toggle-row">
+      <span class="selection-editor__toggle-label">Allow Multiple Selection</span>
+      <mat-slide-toggle color="primary"
+                        [checked]="allowMultipleSelection()"
+                        (change)="onAllowMultipleChange($event.checked)">
+      </mat-slide-toggle>
+    </div>
+  </section>
+}
+
+<mat-divider></mat-divider>
+
+<section class="selection-editor__section">
+  <div class="selection-editor__header">
+    <h3 class="selection-editor__subtitle">Answer Choices</h3>
+    <button mat-button color="primary" (click)="addChoice()">
+      <mat-icon>add</mat-icon> Add Choice
+    </button>
+  </div>
+
+  <div class="selection-editor__choices-list"
+       cdkDropList 
+       (cdkDropListDropped)="reorderChoice($event)">
+
+    @for (choice of typedChoices; track choice.value.id; let i = $index) {
+      <div [formGroup]="choice" 
+           class="selection-editor__choice-item" 
+           cdkDrag 
+           [cdkDragData]="choice">
+        
+        <mat-icon class="selection-editor__drag-handle" cdkDragHandle>
+          drag_indicator
+        </mat-icon>
+        
+        <mat-form-field appearance="outline" class="selection-editor__choice-input">
+          <input matInput formControlName="label" placeholder="Option Label">
+        </mat-form-field>
+
+        <button mat-icon-button color="warn" (click)="removeChoice(i)">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+</section>

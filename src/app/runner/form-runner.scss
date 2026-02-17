@@ -1,0 +1,180 @@
+:host {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.runner-container {
+  flex: 1;
+  background-color: var(--mat-sys-surface-container-low);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.runner-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.runner-main {
+  width: 100%;
+  max-width: 640px;
+  padding: 48px 16px;
+}
+
+.runner-content {
+  background: var(--mat-sys-surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.runner-header {
+  margin-bottom: 32px;
+  
+  .runner-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--mat-sys-on-surface);
+    overflow-wrap: anywhere;
+  }
+}
+
+.runner-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.runner-block {
+  animation: fadeIn 0.4s ease-out;
+}
+
+// Debug styles until we have real components
+.debug-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  strong {
+    font-size: 16px;
+    color: var(--mat-sys-on-surface);
+  }
+  
+  p {
+    font-size: 14px;
+    color: var(--mat-sys-on-surface-variant);
+    margin: 0;
+  }
+}
+
+.debug-input {
+  padding: 12px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  
+  &:focus {
+    outline: 2px solid var(--mat-sys-primary);
+    border-color: transparent;
+  }
+}
+
+.debug-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
+
+.error-msg {
+  color: var(--mat-sys-error);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.runner-footer {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  .spacer {
+    flex: 1;
+  }
+  
+  .next-btn {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.runner-branding {
+  padding: 24px;
+  font-size: 12px;
+  color: var(--mat-sys-outline);
+  
+  strong {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.runner-complete {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  
+  &__card {
+    background: var(--mat-sys-surface);
+    padding: 48px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    max-width: 400px;
+  }
+  
+  &__icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: var(--mat-sys-primary);
+    margin-bottom: 24px;
+  }
+  
+  h1 {
+    margin: 0 0 16px;
+    font-size: 24px;
+  }
+  
+  p {
+    color: var(--mat-sys-on-surface-variant);
+    margin: 0 0 32px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

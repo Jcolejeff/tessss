@@ -1,37 +1,21 @@
 .block-props {
-  display: flex;
-  flex-direction: column;
-  padding: 16px;
-  gap: 24px;
-
+    padding-block: 20px;
+    padding-inline: 12px;
   &__header {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &__title {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--mat-sys-on-surface-variant);
-    letter-spacing: 0.5px;
-  }
-
-  &__type {
-    font-size: 11px;
-    font-family: monospace;
-    color: var(--mat-sys-primary);
+    margin-bottom: 16px;
   }
 
   &__section {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
+    padding: 16px 0;
   }
 
   &__field {
     width: 100%;
+    margin-bottom: 8px;
+
+    &--spaced {
+      margin-bottom: 16px;
+    }
   }
 
   &__toggle-row {
@@ -40,8 +24,38 @@
     align-items: center;
   }
 
-  &__toggle-label {
+  &__section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  &__subtitle {
+    margin: 0;
     font-size: 14px;
-    color: var(--mat-sys-on-surface);
+    font-weight: 600;
+  }
+
+  &__choices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__choice-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    
+    .block-props__drag-handle {
+      color: var(--mat-sys-outline);
+      cursor: grab;
+    }
+
+    .block-props__choice-input {
+      flex: 1;
+    }
   }
 }

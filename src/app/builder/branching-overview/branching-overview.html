@@ -1,0 +1,105 @@
+<div class="dialog-title">
+  <div>
+    <mat-icon>account_tree</mat-icon>
+    <h4>Form Flow Overview</h4>
+  </div>
+  <button mat-icon-button mat-dialog-close matTooltip="Close">
+    <mat-icon>close</mat-icon>
+    <span class="cdk-visually-hidden">Close</span>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <!-- Validation warnings -->
+  @if (!validation().valid) {
+    <div class="flow__alert flow__alert--error">
+      <mat-icon>error</mat-icon>
+      <div>
+        <strong>Infinite loop detected!</strong>
+        <p>The following pages form a loop.</p>
+        @for (cycle of validation().cycles; track $index) {
+          <div class="flow__cycle-path">
+            @for (pageId of cycle; track pageId; let last = $last) {
+              <span class="flow__cycle-node">{{ getPageTitle(pageId) }}</span>
+              @if (!last) {
+                <mat-icon class="flow__cycle-arrow">arrow_forward</mat-icon>
+              }
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (validation().warnings.length > 0) {
+    <div class="flow__alert flow__alert--warning">
+      <mat-icon>warning</mat-icon>
+      <div>
+        @for (warning of validation().warnings; track $index) {
+          <p>{{ warning }}</p>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- @if (validation().valid && validation().warnings.length === 0) {
+    <div class="flow__alert flow__alert--success">
+      <mat-icon>check_circle</mat-icon>
+      <span>No issues detected — all pages are reachable and loop-free.</span>
+    </div>
+  } -->
+
+  <!-- Flow visualization -->
+  <div class="flow__graph">
+    @for (page of pages(); track page.id; let i = $index; let first = $first) {
+      <div class="flow__node" [class.flow__node--cycle]="isInCycle(page.id)"
+           [class.flow__node--logic]="hasLogic(page.id)"
+           [class.flow__node--first]="first">
+
+        <div class="flow__node-header">
+          <span class="flow__node-index">{{ i + 1 }}</span>
+          <span class="flow__node-title">{{ page.title }}</span>
+          @if (hasLogic(page.id)) {
+            <mat-icon class="flow__node-logic-icon">alt_route</mat-icon>
+          }
+          @if (isInCycle(page.id)) {
+            <mat-icon class="flow__node-error-icon">error</mat-icon>
+          }
+        </div>
+
+        <!-- Outgoing edges -->
+        @if (getEdgesForPage(page.id).length > 0) {
+          <div class="flow__edges">
+            @for (edge of getEdgesForPage(page.id); track edge.toPageId) {
+              <div class="flow__edge" [class.flow__edge--rule]="edge.type === 'rule'"
+                   [class.flow__edge--fallback]="edge.type === 'fallback'"
+                   [class.flow__edge--sequential]="edge.type === 'sequential'">
+                <mat-icon class="flow__edge-icon">
+                  @switch (edge.type) {
+                    @case ('rule') { alt_route }
+                    @case ('fallback') { arrow_forward }
+                    @case ('sequential') { arrow_downward }
+                  }
+                </mat-icon>
+                <span class="flow__edge-label">{{ edge.label }}</span>
+                <span class="flow__edge-arrow">→</span>
+                <span class="flow__edge-target">{{ getPageTitle(edge.toPageId) }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Connector line between nodes -->
+      @if (!$last) {
+        <div class="flow__connector">
+          <div class="flow__connector-line"></div>
+        </div>
+      }
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-flat-button mat-dialog-close color="primary">Close</button>
+</mat-dialog-actions>

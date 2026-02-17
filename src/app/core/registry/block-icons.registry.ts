@@ -17,8 +17,7 @@ export const BLOCK_ICONS: Record<BlockType, string> = {
   radio_boxes: 'radio_button_checked',
 
   // Cosmetic Flow
-  welcome_screen: 'home',
-  thank_you_screen: 'emoji_events',
+  form_notification: 'emoji_events',
 };
 
 /**

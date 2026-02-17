@@ -1,10 +1,19 @@
 <div class="property-panel">
   @if (activeBlock(); as block) {
-    <app-block-properties [block]="block"></app-block-properties>
-  } 
+    <app-block-properties
+      [block]="block"
+      (contentChanged)="onBlockContentChanged(block.id, $event)"
+      (propertiesChanged)="onBlockPropertiesChanged(block.id, $event)"
+      (typeChanged)="onBlockTypeChanged(block.id, $event)" />
+  }
   @else if (activePage(); as page) {
-    <app-page-properties [page]="page"></app-page-properties>
-  } 
+    <app-page-properties
+      [page]="page"
+      [blocks]="blocksMap()"
+      [pages]="pages()"
+      (titleChanged)="onPageTitleChanged(page.id, $event)"
+      (logicChanged)="onPageLogicChanged(page.id, $event)" />
+  }
   @else {
     <div class="property-panel__empty">
       <mat-icon>info</mat-icon>

@@ -1,0 +1,68 @@
+<div class="runner-container">
+
+  @if (isComplete()) {
+    <div class="runner-complete">
+      <div class="runner-complete__card">
+        <mat-icon class="runner-complete__icon">check_circle</mat-icon>
+        <h1>Thank You!</h1>
+        <p>Your submission has been received.</p>
+        <button mat-flat-button color="primary" (click)="resetForm()">Submit Another Response</button>
+      </div>
+    </div>
+  } @else {
+
+    <!-- Progress Bar -->
+    @if (form().settings.showProgressBar) {
+      <mat-progress-bar mode="determinate" [value]="progress()" class="runner-progress"></mat-progress-bar>
+    }
+
+    <main class="runner-main">
+      <div class="runner-content">
+
+        <!-- Header -->
+        <header class="runner-header">
+          <h1 class="runner-title">{{ currentPage()?.title }}</h1>
+        </header>
+
+        <!-- Form -->
+        <form [formGroup]="pageForm()" class="runner-form">
+
+          @for (block of currentBlocks(); track block.id) {
+            <div class="runner-block">
+              <app-block-runner [block]="block" />
+            </div>
+          }
+
+        </form>
+
+        <!-- Footer / Navigation -->
+        <footer class="runner-footer">
+          @if (hasHistory()) {
+            <button mat-button
+                    (click)="onBack()">
+              <mat-icon>arrow_back</mat-icon>
+              Back
+            </button>
+          }
+
+          <div class="spacer"></div>
+
+          <button mat-flat-button
+                  color="primary"
+                  class="next-btn"
+                  (click)="onNext()"
+                  [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Submitting...' : 'Next' }}
+            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+          </button>
+        </footer>
+
+      </div>
+    </main>
+
+    <!-- Branding Footer -->
+    <div class="runner-branding">
+      Powered by <strong>Evona</strong>
+    </div>
+  }
+</div>

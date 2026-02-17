@@ -1,0 +1,49 @@
+<div class="form-list">
+  <div class="form-list__body">
+    <div class="form-list__title-row">
+      <h1 class="form-list__title">My Forms</h1>
+      <button mat-flat-button color="primary" class="form-list__create-btn" (click)="createForm()">
+        <mat-icon>add</mat-icon>
+        Create new form
+      </button>
+    </div>
+
+    @if (loading()) {
+      <div class="form-list__loading">
+        <mat-icon class="form-list__spinner">hourglass_empty</mat-icon>
+        <span>Loading forms…</span>
+      </div>
+    } @else {
+      <div class="form-list__grid">
+        @for (form of forms(); track form.id) {
+          <div class="form-card" (click)="openForm(form.id)">
+            <div class="form-card__icon-area">
+              <mat-icon class="form-card__icon">description</mat-icon>
+            </div>
+            <div class="form-card__info">
+              <h3 class="form-card__title">{{ form.title }}</h3>
+              <div class="form-card__meta">
+                <span class="form-card__stat">
+                  <mat-icon class="form-card__stat-icon">layers</mat-icon>
+                  {{ form.pageCount }} {{ form.pageCount === 1 ? 'page' : 'pages' }}
+                </span>
+                <span class="form-card__stat">
+                  <mat-icon class="form-card__stat-icon">view_module</mat-icon>
+                  {{ form.blockCount }} {{ form.blockCount === 1 ? 'block' : 'blocks' }}
+                </span>
+              </div>
+            </div>
+            <mat-icon class="form-card__arrow">chevron_right</mat-icon>
+          </div>
+        }
+      </div>
+    }
+
+    @if (!loading() && forms().length === 0) {
+      <div class="form-list__empty">
+        <mat-icon class="form-list__empty-icon">inbox</mat-icon>
+        <p>No forms yet. Create your first one!</p>
+      </div>
+    }
+  </div>
+</div>
