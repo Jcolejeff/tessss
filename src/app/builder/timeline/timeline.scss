@@ -1,4 +1,3 @@
-// BEM Naming Convention Applied
 .timeline-container {
   display: flex;
   flex-direction: column;
@@ -155,7 +154,6 @@
   }
 }
 
-// ✅ Restored the "Fine" Placeholder Styles
 .empty-page-placeholder {
   font-size: 11px;
   color: var(--mat-sys-outline);
@@ -168,7 +166,6 @@
   background-color: var(--mat-sys-surface-container-lowest);
 }
 
-// CDK Drag Visuals
 .cdk-drag-preview {
   box-sizing: border-box;
   border-radius: 4px;

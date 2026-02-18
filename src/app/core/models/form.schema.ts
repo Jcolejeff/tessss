@@ -24,41 +24,29 @@ export interface FormBlock {
 }
 
 export type BlockType =
-  // Text & Input
   | 'short_text'
   | 'long_text'
   | 'email'
   | 'phone_number'
   | 'number'
   | 'date'
-  | 'time' // ✅ Added
+  | 'time'
   | 'file_upload'
-  // Selection
-  | 'radio_boxes' // ✅ Renamed
+  | 'radio_boxes'
   | 'dropdown'
   | 'checkboxes'
-  // Cosmetic
   | 'form_notification';
 
-// =================================================================
-// BLOCK PROPERTIES (Discriminated Union)
-// =================================================================
 
-/**
- * Common fields shared by all property variants.
- * Not exported — use the concrete variants or `BlockProperties` union.
- */
 interface BaseProperties {
   readonly required: boolean;
 }
 
-/** Properties for text/number/date/time input blocks. */
 export interface InputProperties extends BaseProperties {
   readonly kind: 'input';
   readonly placeholder?: string;
 }
 
-/** Properties for radio, checkbox, and dropdown blocks. */
 export interface SelectionProperties extends BaseProperties {
   readonly kind: 'selection';
   readonly choices: Array<{ readonly id: string; readonly label: string; readonly value: string }>;
@@ -66,21 +54,16 @@ export interface SelectionProperties extends BaseProperties {
   readonly randomize?: boolean;
 }
 
-/** Properties for file upload blocks. */
 export interface FileUploadProperties extends BaseProperties {
   readonly kind: 'file_upload';
   readonly maxFileSize?: number;
 }
 
-/** Properties for display-only blocks (e.g. form_notification). */
 export interface CosmeticProperties extends BaseProperties {
   readonly kind: 'cosmetic';
 }
 
-/**
- * Discriminated union of all block property variants.
- * Narrow via `properties.kind`.
- */
+
 export type BlockProperties =
   | InputProperties
   | SelectionProperties
@@ -91,37 +74,25 @@ export interface BlockContent {
   readonly label: string;
 }
 
-// =================================================================
-// LOGIC ENGINE (Page-level branching)
-// =================================================================
-
 export interface PageLogicRouter {
-  /** Conditional rules — evaluated in order after page is completed */
   readonly rules: readonly PageLogicRule[];
 
-  /** Default next page if no rules match (falls through to next in array if omitted) */
   readonly fallbackPageId?: string;
 }
 
 export interface PageLogicRule {
   readonly id: string;
-
-  /** Compound conditions with AND/OR chaining */
   readonly conditionGroup: ConditionGroup;
-
-  /** Action to take when conditions are met */
   readonly action: PageLogicAction;
 }
 
-// ----- Conditions -----
 
 export interface ConditionGroup {
   readonly operator: 'and' | 'or';
-  readonly conditions: readonly (Condition | ConditionGroup)[];
+  readonly conditions: readonly Condition[];
 }
 
 export interface Condition {
-  /** Block whose answer we're checking */
   readonly triggerBlockId: string;
   readonly operator: ConditionOperator;
   readonly value: ConditionValue;
@@ -141,7 +112,6 @@ export type ConditionOperator =
 
 export type ConditionValue = string | number | boolean;
 
-// ----- Actions -----
 
 export type PageLogicAction = { readonly type: 'go_to_page'; readonly destinationPageId: string };
 

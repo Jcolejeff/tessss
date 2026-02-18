@@ -26,28 +26,13 @@ import {
   Page,
 } from '../../core/models/form.schema';
 
-// =================================================================
-// DIALOG DATA CONTRACT
-// =================================================================
 
 export interface PageLogicEditorData {
-  /** Current logic (may be undefined for pages with no rules yet) */
   readonly logic: PageLogicRouter | undefined;
-
-  /** All blocks in the form (for trigger selection) */
   readonly blocks: Record<string, FormBlock>;
-
-  /** All pages in the form (for destination selection) */
   readonly pages: readonly Page[];
-
-  /** The page being edited (to exclude from destination list) */
   readonly currentPageId: string;
 }
-
-// =================================================================
-// OPERATOR METADATA
-// =================================================================
-
 export interface OperatorOption {
   readonly value: ConditionOperator;
   readonly label: string;
@@ -66,10 +51,6 @@ export const OPERATOR_OPTIONS: readonly OperatorOption[] = [
   { value: 'greater_than', label: 'Greater than', requiresValue: true },
   { value: 'less_than', label: 'Less than', requiresValue: true },
 ];
-
-// =================================================================
-// MUTABLE MODELS (for local editing before save)
-// =================================================================
 
 export interface MutableCondition {
   id: string;
@@ -107,37 +88,22 @@ export class PageLogicEditorComponent {
   private readonly _dialogRef = inject(MatDialogRef<PageLogicEditorComponent>);
   private readonly _data: PageLogicEditorData = inject(MAT_DIALOG_DATA);
 
-  // ============================================
-  // CONTEXT (from dialog data)
-  // ============================================
-
-  /** All blocks available as triggers */
   protected readonly availableBlocks = computed(() => {
     const blocks = this._data.blocks;
     return Object.values(blocks).filter((b) => b.type !== 'form_notification');
   });
 
-  /** All pages except the current one (valid destinations) */
   protected readonly destinationPages = computed(() =>
     this._data.pages.filter((p) => p.id !== this._data.currentPageId),
   );
 
   protected readonly operatorOptions = OPERATOR_OPTIONS;
 
-  // ============================================
-  // LOCAL MUTABLE STATE (signals)
-  // ============================================
-
   protected readonly rules = signal<MutableRule[]>(this._initRulesFromLogic(this._data.logic));
 
   protected readonly fallbackPageId = signal<string>(this._data.logic?.fallbackPageId ?? '');
 
-  /** Tracks which rule accordion panel is currently expanded */
   protected readonly expandedRuleId = signal<string | null>(null);
-
-  // ============================================
-  // COMPUTED
-  // ============================================
 
   protected readonly hasRules = computed(() => this.rules().length > 0);
 
@@ -220,10 +186,6 @@ export class PageLogicEditorComponent {
     return null;
   });
 
-  // ============================================
-  // RULE ACTIONS
-  // ============================================
-
   protected addRule(): void {
     const newId = uuidv4();
     this.rules.update((current) => [
@@ -253,10 +215,6 @@ export class PageLogicEditorComponent {
       current.map((r) => (r.id === ruleId ? { ...r, groupOperator: operator } : r)),
     );
   }
-
-  // ============================================
-  // CONDITION ACTIONS
-  // ============================================
 
   protected addCondition(ruleId: string): void {
     this.rules.update((current) =>
@@ -292,10 +250,6 @@ export class PageLogicEditorComponent {
     );
   }
 
-  // ============================================
-  // FALLBACK
-  // ============================================
-
   protected onFallbackChange(pageId: string): void {
     this.fallbackPageId.set(pageId);
   }
@@ -305,21 +259,15 @@ export class PageLogicEditorComponent {
     return option?.requiresValue ?? true;
   }
 
-  /** Typed event handler for condition value input changes. */
   protected onConditionValueInput(ruleId: string, conditionId: string, event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.updateCondition(ruleId, conditionId, { value });
   }
 
-  // ============================================
-  // SAVE / CANCEL
-  // ============================================
-
   protected save(): void {
     const rules = this.rules();
     const fallback = this.fallbackPageId();
 
-    // Convert MutableRule[] → PageLogicRouter
     const logicRules: PageLogicRule[] = rules
       .filter((r) => r.destinationPageId && r.conditions.length > 0)
       .map((r) => ({
@@ -352,10 +300,6 @@ export class PageLogicEditorComponent {
     this._dialogRef.close();
   }
 
-  // ============================================
-  // HELPERS
-  // ============================================
-
   protected getBlockLabel(blockId: string): string {
     return this._data.blocks[blockId]?.content.label ?? 'Unknown block';
   }
@@ -373,7 +317,6 @@ export class PageLogicEditorComponent {
     };
   }
 
-  /** Converts existing PageLogicRouter → MutableRule array for editing */
   private _initRulesFromLogic(logic: PageLogicRouter | undefined): MutableRule[] {
     if (!logic?.rules?.length) return [];
 
@@ -392,7 +335,6 @@ export class PageLogicEditorComponent {
     });
   }
 
-  /** Extracts flat Condition entries from a ConditionGroup (ignores deep nesting) */
   private _extractConditions(group: ConditionGroup): MutableCondition[] {
     const result: MutableCondition[] = [];
     for (const entry of group.conditions) {

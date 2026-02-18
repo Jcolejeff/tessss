@@ -14,18 +14,11 @@ import { PagePropertiesComponent } from './page-properties/page-properties';
 })
 export class PropertyPanelComponent {
   private readonly _store = inject(FormStoreService);
-
-  // ============================================
-  // STORE ACCESSORS
-  // ============================================
   protected readonly activeBlock = this._store.activeBlock;
   protected readonly activePage = this._store.activePage;
   protected readonly pages = this._store.pages;
   protected readonly blocksMap = this._store.blocksMap;
 
-  // ============================================
-  // BLOCK EVENT HANDLERS
-  // ============================================
   protected onBlockContentChanged(blockId: string, content: Partial<BlockContent>): void {
     this._store.updateBlockContent(blockId, content);
   }
@@ -38,9 +31,6 @@ export class PropertyPanelComponent {
     this._store.changeBlockType(blockId, newType);
   }
 
-  // ============================================
-  // PAGE EVENT HANDLERS
-  // ============================================
   protected onPageTitleChanged(pageId: string, title: string): void {
     this._store.updatePage(pageId, { title });
   }

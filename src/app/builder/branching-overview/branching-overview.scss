@@ -73,9 +73,6 @@
     height: 14px;
   }
 
-  // ===========================
-  // FLOW GRAPH
-  // ===========================
 
   &__graph {
     display: flex;
@@ -149,10 +146,6 @@
     color: var(--mat-sys-error);
   }
 
-  // ===========================
-  // EDGES
-  // ===========================
-
   &__edges {
     display: flex;
     flex-direction: column;
@@ -204,10 +197,6 @@
     font-weight: 500;
     overflow-wrap: anywhere;
   }
-
-  // ===========================
-  // CONNECTOR
-  // ===========================
 
   &__connector {
     display: flex;

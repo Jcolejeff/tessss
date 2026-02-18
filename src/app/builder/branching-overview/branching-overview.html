@@ -42,14 +42,7 @@
     </div>
   }
 
-  <!-- @if (validation().valid && validation().warnings.length === 0) {
-    <div class="flow__alert flow__alert--success">
-      <mat-icon>check_circle</mat-icon>
-      <span>No issues detected — all pages are reachable and loop-free.</span>
-    </div>
-  } -->
 
-  <!-- Flow visualization -->
   <div class="flow__graph">
     @for (page of pages(); track page.id; let i = $index; let first = $first) {
       <div class="flow__node" [class.flow__node--cycle]="isInCycle(page.id)"
@@ -89,8 +82,7 @@
           </div>
         }
       </div>
-
-      <!-- Connector line between nodes -->
+      <!-- Connector-->
       @if (!$last) {
         <div class="flow__connector">
           <div class="flow__connector-line"></div>

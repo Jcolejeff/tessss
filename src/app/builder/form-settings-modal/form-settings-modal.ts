@@ -31,7 +31,6 @@ export class FormSettingsModal {
   protected readonly title = linkedSignal(() => this._data.title);
   protected readonly showProgressBar = linkedSignal(() => this._data.settings.showProgressBar);
 
-  /** Typed handler for the title input change. */
   protected onTitleInput(event: Event): void {
     this.title.set((event.target as HTMLInputElement).value);
   }

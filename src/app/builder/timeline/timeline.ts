@@ -30,42 +30,31 @@ import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 export class Timeline {
   private readonly _store = inject(FormStoreService);
   private readonly _dialog = inject(MatDialog);
-
-  // Readonly signals from store
   readonly pages = this._store.pages;
   readonly blocksMap = this._store.blocksMap;
   readonly activePageId = this._store.activePageId;
   readonly activeBlockId = this._store.activeBlockId;
-
-  // Computed
   readonly allPageIds = computed(() => this.pages().map((p) => p.id));
 
-  /** Resolves block IDs to their FormBlock objects for a given page. */
   getBlocksForPage(blockIds: string[]): FormBlock[] {
     const map = this.blocksMap();
     return blockIds.map((id) => map[id]).filter((b) => !!b);
   }
 
-  // --- ACTIONS ---
-
-  /** Selects a page and clears any active block selection. */
   selectPage(pageId: string, event: Event): void {
     event.stopPropagation();
     this._store.selectPage(pageId);
   }
 
-  /** Selects a block within a page, activating it in the property panel. */
   selectBlock(blockId: string, _pageId: string, event: Event): void {
     event.stopPropagation();
     this._store.selectBlock(blockId);
   }
 
-  /** Appends a new empty page to the form. */
   onAddPage(): void {
     this._store.addPage();
   }
 
-  /** Opens a confirmation dialog and deletes the page (with all its blocks) if confirmed. */
   onDeletePage(pageId: string, event: Event): void {
     event.stopPropagation();
     const page = this.pages().find((p) => p.id === pageId);
@@ -89,7 +78,6 @@ export class Timeline {
       });
   }
 
-  /** Opens the block picker modal and adds the selected block type to the given page. */
   onAddBlock(pageId: string, event: Event): void {
     event.stopPropagation();
     const dialogRef = this._dialog.open(BlockPickerModal, {
@@ -108,22 +96,17 @@ export class Timeline {
       });
   }
 
-  // --- DRAG & DROP ---
-
-  /** Handles page reordering after a drag-and-drop operation. */
   dropPage(event: CdkDragDrop<Page[]>): void {
     if (event.previousContainer === event.container) {
       this._store.reorderPages(event.currentIndex, event.previousIndex);
     }
   }
 
-  /** Handles block reordering or cross-page moves after a drag-and-drop operation. */
   dropBlock(event: CdkDragDrop<string[]>, targetPageId: string): void {
     const previousPageId = event.previousContainer.id;
     this._store.moveBlock(previousPageId, targetPageId, event.previousIndex, event.currentIndex);
   }
 
-  /** Returns the Material icon name for a given block type. */
   getIconForType(type: BlockType): string {
     return getBlockIcon(type);
   }

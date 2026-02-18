@@ -48,17 +48,9 @@ import { SelectionPropsEditor } from './editors/selection-props-editor/selection
 })
 export class BlockPropertiesComponent {
   readonly block = input.required<FormBlock>();
-
-  // ============================================
-  // OUTPUTS
-  // ============================================
   readonly contentChanged = output<Partial<BlockContent>>();
   readonly propertiesChanged = output<Partial<BlockProperties>>();
   readonly typeChanged = output<BlockType>();
-
-  // ============================================
-  // LINKED SIGNALS
-  // ============================================
   protected readonly label = linkedSignal(() => this.block().content.label);
   protected readonly placeholder = linkedSignal(() => {
     const block = this.block();
@@ -66,23 +58,14 @@ export class BlockPropertiesComponent {
   });
   protected readonly required = linkedSignal(() => isBlockRequired(this.block()));
 
-  // ============================================
-  // COMPUTED
-  // ============================================
   protected readonly definitionsArray = computed(() =>
     Object.values(BLOCK_DEFINITIONS).filter((def) => !!def),
   );
 
-  // ============================================
-  // TEMPLATE HELPERS — delegate to utility functions
-  // ============================================
   protected readonly showPlaceholder = hasPlaceholder;
   protected readonly showRequired = hasRequired;
   protected readonly showSelection = isSelectionType;
 
-  // ============================================
-  // ACTIONS
-  // ============================================
   onLabelChange(value: string): void {
     this.label.set(value);
     this.contentChanged.emit({ label: value });
@@ -104,7 +87,6 @@ export class BlockPropertiesComponent {
     this.typeChanged.emit(newType);
   }
 
-  /** Forwards property changes from SelectionPropsEditor */
   onSelectionPropertiesChanged(changes: Partial<BlockProperties>): void {
     this.propertiesChanged.emit(changes);
   }

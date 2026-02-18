@@ -27,7 +27,6 @@ export class BranchingOverviewComponent {
   protected readonly edges = this._validator.edges;
   protected readonly validation = this._validator.validation;
 
-  /** Map of pageId → list of outgoing edges for display */
   protected readonly pageEdgeMap = computed(() => {
     const edges = this.edges();
     const map = new Map<string, LogicEdge[]>();
@@ -39,7 +38,6 @@ export class BranchingOverviewComponent {
     return map;
   });
 
-  /** Pages involved in cycles (for highlighting) */
   protected readonly cyclePageIds = computed(() => {
     const cycles = this.validation().cycles;
     const ids = new Set<string>();
@@ -49,7 +47,6 @@ export class BranchingOverviewComponent {
     return ids;
   });
 
-  /** Map of pageId → page title */
   protected readonly pageTitleMap = computed(() => {
     const map = new Map<string, string>();
     for (const page of this.pages()) {

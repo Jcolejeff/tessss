@@ -4,19 +4,10 @@ import { catchError, EMPTY, Observable, switchMap, tap } from 'rxjs';
 import { FormSummary } from '../models/form-collection.types';
 import { FormDataService } from './form-data.service';
 
-/**
- * Collection service that manages the form list state.
- * Auto-refreshes when FormDataService emits mutation notifications,
- * ensuring the list is always up-to-date after edits.
- */
 @Injectable({ providedIn: 'root' })
 export class FormListService {
   private readonly _dataService = inject(FormDataService);
   private readonly _destroyRef = inject(DestroyRef);
-
-  // ============================================
-  // STATE
-  // ============================================
   private readonly _list = signal<FormSummary[]>([]);
   private readonly _loading = signal(false);
 
@@ -24,7 +15,6 @@ export class FormListService {
   readonly loading = this._loading.asReadonly();
 
   constructor() {
-    // Auto-refresh the list whenever a form is saved anywhere in the app
     this._dataService.updated$
       .pipe(
         switchMap(() =>
@@ -41,10 +31,6 @@ export class FormListService {
       .subscribe();
   }
 
-  /**
-   * Fetches the form list and updates signals.
-   * Called by the resolver before the route activates.
-   */
   refresh$(): Observable<FormSummary[]> {
     return this._fetchList$();
   }

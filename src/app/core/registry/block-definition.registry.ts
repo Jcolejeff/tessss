@@ -8,7 +8,6 @@ export interface BlockDefinition {
 }
 
 export const BLOCK_DEFINITIONS: Readonly<Record<BlockType, BlockDefinition>> = {
-  // Text & Input
   short_text: { type: 'short_text', label: 'Short Text', icon: 'short_text', category: 'input' },
   long_text: { type: 'long_text', label: 'Long Text', icon: 'notes', category: 'input' },
   email: { type: 'email', label: 'Email', icon: 'email', category: 'input' },
@@ -23,7 +22,6 @@ export const BLOCK_DEFINITIONS: Readonly<Record<BlockType, BlockDefinition>> = {
     category: 'input',
   },
 
-  // Selection
   radio_boxes: {
     type: 'radio_boxes',
     label: 'Radio Boxes',
@@ -38,7 +36,6 @@ export const BLOCK_DEFINITIONS: Readonly<Record<BlockType, BlockDefinition>> = {
   },
   checkboxes: { type: 'checkboxes', label: 'Checkboxes', icon: 'check_box', category: 'selection' },
 
-  // Cosmetic
   form_notification: {
     type: 'form_notification',
     label: 'Form Notification',

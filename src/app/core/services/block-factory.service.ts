@@ -14,9 +14,6 @@ import {
   providedIn: 'root',
 })
 export class BlockFactoryService {
-  /**
-   * Creates a pristine Block instance with correct default properties for its type.
-   */
   createBlock(type: BlockType, parentPageId: string): FormBlock {
     return {
       id: `block_${uuidv4()}`,
@@ -48,7 +45,6 @@ export class BlockFactoryService {
   }
 
   private _getDefaultProperties(type: BlockType): BlockProperties {
-    // Input types — each gets a sensible default placeholder
     const inputPlaceholders: Partial<Record<BlockType, string>> = {
       short_text: 'Type here...',
       long_text: 'Type your answer here...',
@@ -86,7 +82,6 @@ export class BlockFactoryService {
       } satisfies FileUploadProperties;
     }
 
-    // Cosmetic blocks (form_notification)
     return {
       kind: 'cosmetic',
       required: false,

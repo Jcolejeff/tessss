@@ -1,8 +1,9 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { v4 as uuidv4 } from 'uuid';
+import { FormDataService } from '../core/services/form-data.service';
 import { FormListService } from '../core/services/form-list.service';
 
 @Component({
@@ -15,6 +16,8 @@ import { FormListService } from '../core/services/form-list.service';
 export class FormListComponent {
   private readonly _router = inject(Router);
   private readonly _formList = inject(FormListService);
+  private readonly _dataService = inject(FormDataService);
+  private readonly _destroyRef = inject(DestroyRef);
 
   readonly forms = this._formList.list;
   readonly loading = this._formList.loading;
@@ -24,7 +27,11 @@ export class FormListComponent {
   }
 
   createForm(): void {
-    const id = `form_${uuidv4().slice(0, 8)}`;
-    this._router.navigate(['/edit', id], { queryParams: { new: true } });
+    this._dataService
+      .createForm$()
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe((form) => {
+        this._router.navigate(['/edit', form.id]);
+      });
   }
 }

@@ -43,16 +43,9 @@ export class BlockRunnerComponent {
   readonly block = input.required<FormBlock>();
 
   private readonly _parentForm = inject(FormGroupDirective);
-
-  // ============================================
-  // COMPUTED
-  // ============================================
-
   protected readonly formGroup = computed(() => this._parentForm.form);
 
-  protected readonly isRequired = computed(() =>
-    this.block().properties.required ?? false,
-  );
+  protected readonly isRequired = computed(() => this.block().properties.required ?? false);
 
   protected readonly inputProps = computed<InputProperties>(() => {
     const props = this.block().properties;
@@ -72,17 +65,11 @@ export class BlockRunnerComponent {
     return { kind: 'file_upload', required: false } satisfies FileUploadProperties;
   });
 
-  // ============================================
-  // ACTIONS
-  // ============================================
-
-  /** Returns whether a specific checkbox choice is currently selected. */
   isCheckboxSelected(choiceLabel: string): boolean {
     const val = this._parentForm.form.get(this.block().id)?.value;
     return Array.isArray(val) && val.includes(choiceLabel);
   }
 
-  /** Toggles a checkbox choice on or off, respecting the allowMultipleSelection setting. */
   onCheckboxToggle(choiceLabel: string, checked: boolean): void {
     const control = this._parentForm.form.get(this.block().id);
     if (!control) return;

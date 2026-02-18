@@ -22,53 +22,34 @@ export class FormStoreService {
   private readonly _blockFactory = inject(BlockFactoryService);
   private readonly _dataService = inject(FormDataService);
   private readonly _destroyRef = inject(DestroyRef);
-
-  // =================================================================
-  // 1. PRIVATE STATE SIGNALS
-  // =================================================================
-  private readonly _form = signal<FormDefinition>(this._createEmptyForm());
+  private readonly _form = signal<FormDefinition>(null!);
   private readonly _activePageId = signal<string | null>(null);
   private readonly _activeBlockId = signal<string | null>(null);
 
-  /** Gates auto-save: true only after hydration/init completes. */
   private readonly _hydrated = signal(false);
 
-  private readonly _saveStatus = signal<'idle' | 'saving' | 'saved' | 'error'>('idle');
-
-  // =================================================================
-  // 2. PUBLIC READONLY ACCESSORS
-  // =================================================================
   readonly form = this._form.asReadonly();
   readonly activePageId = this._activePageId.asReadonly();
   readonly activeBlockId = this._activeBlockId.asReadonly();
-  readonly saveStatus = this._saveStatus.asReadonly();
 
-  // =================================================================
-  // AUTO-SAVE (debounced reaction to form changes)
-  // =================================================================
   constructor() {
     toObservable(this._form)
       .pipe(
         filter((): boolean => this._hydrated()),
         debounceTime(500),
-        tap(() => this._saveStatus.set('saving')),
         switchMap((form) =>
           this._dataService.saveForm$(form).pipe(
             catchError((err: unknown) => {
               console.error('Auto-save failed:', err);
-              this._saveStatus.set('error');
               return EMPTY;
             }),
           ),
         ),
         takeUntilDestroyed(this._destroyRef),
       )
-      .subscribe(() => this._saveStatus.set('saved'));
+      .subscribe();
   }
 
-  // =================================================================
-  // 3. COMPUTED SIGNALS
-  // =================================================================
   readonly blocksMap = computed(() => this._form().blocks);
   readonly pages = computed(() => this._form().pages);
 
@@ -89,21 +70,11 @@ export class FormStoreService {
     return id ? (this._form().blocks[id] ?? null) : null;
   });
 
-  // =================================================================
-  // 4. SELECTION ACTIONS
-  // =================================================================
-
-  /**
-   * Selects a page and clears any active block selection.
-   */
   selectPage(pageId: string): void {
     this._activePageId.set(pageId);
     this._activeBlockId.set(null);
   }
 
-  /**
-   * Selects a block and ensures its parent page is also active.
-   */
   selectBlock(blockId: string): void {
     const block = this._form().blocks[blockId];
     if (!block) return;
@@ -111,22 +82,12 @@ export class FormStoreService {
     this._activeBlockId.set(blockId);
   }
 
-  /**
-   * Clears block selection only.
-   */
   clearBlockSelection(): void {
     this._activeBlockId.set(null);
   }
 
-  // =================================================================
-  // 5. FORM SETTINGS
-  // =================================================================
-
   readonly settings = computed(() => this._form().settings);
 
-  /**
-   * Merges partial settings changes into the current form settings.
-   */
   updateSettings(changes: Partial<FormSettings>): void {
     this._form.update((current) => ({
       ...current,
@@ -134,33 +95,16 @@ export class FormStoreService {
     }));
   }
 
-  /**
-   * Updates the form's title.
-   */
   updateTitle(title: string): void {
     this._form.update((current) => ({ ...current, title }));
   }
 
-  // =================================================================
-  // 6. FORM LOADING
-  // =================================================================
-
-  /**
-   * Immediately clears all state. Called by the resolver before navigation
-   * completes to prevent stale data from flashing.
-   */
   resetState(): void {
     this._hydrated.set(false);
-    this._saveStatus.set('idle');
-    this._form.set(this._createEmptyForm());
     this._activePageId.set(null);
     this._activeBlockId.set(null);
   }
 
-  /**
-   * Hydrates the store with a pre-fetched form (from the resolver).
-   * Auto-selects the first page.
-   */
   hydrateForm(formData: FormDefinition): void {
     this._form.set(formData);
     if (formData.pages.length > 0) {
@@ -168,29 +112,6 @@ export class FormStoreService {
     }
     this._hydrated.set(true);
   }
-
-  /**
-   * Initializes a new empty form with the given ID.
-   */
-  initEmptyForm(id: string): void {
-    this._form.set({
-      id,
-      title: 'Untitled Form',
-      workspaceId: 'ws_001',
-      settings: {
-        showProgressBar: true,
-      },
-      pages: [],
-      blocks: {},
-    });
-    this._activePageId.set(null);
-    this._activeBlockId.set(null);
-    this._hydrated.set(true);
-  }
-
-  // =================================================================
-  // 6. PAGE ACTIONS
-  // =================================================================
 
   addPage(): void {
     const newPage: Page = {
@@ -213,10 +134,6 @@ export class FormStoreService {
     }));
   }
 
-  /**
-   * Deletes a page and all of its blocks from the form.
-   * Auto-selects the nearest remaining page, or clears selection if none left.
-   */
   deletePage(pageId: string): void {
     const current = this._form();
     const pageIndex = current.pages.findIndex((p) => p.id === pageId);
@@ -237,7 +154,6 @@ export class FormStoreService {
       blocks: remainingBlocks,
     });
 
-    // Auto-select nearest page or clear
     if (this._activePageId() === pageId) {
       if (remainingPages.length > 0) {
         const nextIndex = Math.min(pageIndex, remainingPages.length - 1);
@@ -249,9 +165,6 @@ export class FormStoreService {
     }
   }
 
-  /**
-   * Sets or replaces the branching logic for a specific page.
-   */
   updatePageLogic(pageId: string, logic: PageLogicRouter | undefined): void {
     this._form.update((current) => ({
       ...current,
@@ -268,10 +181,6 @@ export class FormStoreService {
     });
   }
 
-  // =================================================================
-  // 7. BLOCK ACTIONS
-  // =================================================================
-
   addBlock(pageId: string, type: BlockType): void {
     const newBlock = this._blockFactory.createBlock(type, pageId);
 
@@ -286,9 +195,6 @@ export class FormStoreService {
     this._activeBlockId.set(newBlock.id);
   }
 
-  /**
-   * Updates a block's content (label).
-   */
   updateBlockContent(blockId: string, content: Partial<BlockContent>): void {
     this._form.update((current) => {
       const block = current.blocks[blockId];
@@ -306,15 +212,6 @@ export class FormStoreService {
     });
   }
 
-  /**
-   * Merges partial property changes into an existing block's properties.
-   * The `kind` discriminant is always preserved from the existing block.
-   *
-   * Note: The `as BlockProperties` cast is required because TypeScript cannot
-   * verify that spreading a discriminated union member with a Partial produces
-   * a valid union member. This is safe because `kind` is readonly and the
-   * spread preserves it from `block.properties`.
-   */
   updateBlockProperties(blockId: string, properties: Partial<BlockProperties>): void {
     this._form.update((current) => {
       const block = current.blocks[blockId];
@@ -414,21 +311,4 @@ export class FormStoreService {
     });
   }
 
-  // =================================================================
-  // 8. PRIVATE
-  // =================================================================
-
-  private _createEmptyForm(): FormDefinition {
-    const firstPageId = `page_${uuidv4()}`;
-    return {
-      id: `form_${uuidv4()}`,
-      title: 'My New Form',
-      workspaceId: 'default',
-      pages: [{ id: firstPageId, title: 'Start', blockIds: [] }],
-      blocks: {},
-      settings: {
-        showProgressBar: true,
-      },
-    };
-  }
 }

@@ -34,29 +34,16 @@ export class FormRunnerComponent {
   private readonly _store = inject(FormStoreService);
   private readonly _logicEvaluator = inject(LogicEvaluatorService);
   private readonly _fb = inject(FormBuilder);
-
-  // ============================================
-  // DATA STATE
-  // ============================================
   readonly form = this._store.form;
-
-  // ============================================
-  // NAVIGATION STATE
-  // ============================================
   readonly currentPageId = signal<string | null>(null);
   readonly history = signal<string[]>([]);
   readonly isSubmitting = signal(false);
   readonly isComplete = signal(false);
 
-  /** Global answers persisted across pages */
   readonly answers = signal<Record<string, ConditionValue | string[]>>({});
 
-  /** Reactive form for the current page */
   readonly pageForm = signal<FormGroup>(this._fb.group({}));
 
-  // ============================================
-  // COMPUTED
-  // ============================================
   readonly currentPage = computed(() => {
     const id = this.currentPageId();
     if (!id) return null;
@@ -81,9 +68,6 @@ export class FormRunnerComponent {
 
   readonly hasHistory = computed(() => this.history().length > 0);
 
-  // ============================================
-  // INITIALIZATION
-  // ============================================
   constructor() {
     const pages = this.form().pages;
     if (pages.length > 0) {
@@ -92,9 +76,6 @@ export class FormRunnerComponent {
     }
   }
 
-  // ============================================
-  // ACTIONS
-  // ============================================
   onNext(): void {
     const form = this.pageForm();
     if (form.invalid) {
@@ -105,13 +86,10 @@ export class FormRunnerComponent {
     const page = this.currentPage();
     if (!page) return;
 
-    // 1. Capture answers
     this.answers.update((prev) => ({ ...prev, ...form.value }));
 
-    // 2. Calculate next page
     const nextPageId = this._logicEvaluator.getNextPageId(page, this.answers(), this.form().pages);
 
-    // 3. Navigate
     if (nextPageId) {
       this.history.update((h) => [...h, page.id]);
       this.currentPageId.set(nextPageId);
@@ -145,9 +123,6 @@ export class FormRunnerComponent {
     }
   }
 
-  // ============================================
-  // PRIVATE
-  // ============================================
   private _setupPageForm(pageId: string): void {
     const page = this.form().pages.find((p) => p.id === pageId);
     if (!page) return;
@@ -195,10 +170,9 @@ export class FormRunnerComponent {
   private _submitForm(): void {
     this.isSubmitting.set(true);
 
-    // TODO(#submit): Replace with real submission API call
     setTimeout(() => {
       this.isSubmitting.set(false);
       this.isComplete.set(true);
-    }, 1000);
+    }, 500);
   }
 }

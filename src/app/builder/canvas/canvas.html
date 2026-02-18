@@ -34,7 +34,6 @@
             }
           </label>
 
-          <!-- Block type previews — each is a dumb component -->
           @if (isInput(block.type)) {
             <app-input-block-preview [block]="block" />
           } @else if (isDateTime(block.type)) {

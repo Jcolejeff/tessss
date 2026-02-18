@@ -56,7 +56,7 @@
             </mat-panel-description>
           </mat-expansion-panel-header>
 
-          <!-- Panel toolbar: delete rule -->
+          <!--  delete rule -->
           <div class="logic-editor__rule-toolbar">
             <button mat-icon-button
                     (click)="removeRule(rule.id)"
@@ -83,7 +83,6 @@
               }
 
               <div class="logic-editor__condition">
-                <!-- IF: Select trigger block -->
                 <div class="logic-editor__row">
                   <span class="logic-editor__label">If</span>
                   <mat-form-field appearance="outline" class="logic-editor__field">
@@ -110,7 +109,6 @@
                   </mat-form-field>
                 </div>
 
-                <!-- VALUE (conditional) -->
                 @if (operatorRequiresValue(condition.operator)) {
                   <div class="logic-editor__row">
                     <mat-form-field appearance="outline" class="logic-editor__field">
@@ -123,7 +121,6 @@
                   </div>
                 }
 
-                <!-- Remove condition (only if more than one) -->
                 @if (rule.conditions.length > 1) {
                   <button mat-icon-button
                           class="logic-editor__remove-condition"
@@ -145,7 +142,6 @@
 
             <mat-divider></mat-divider>
 
-            <!-- THEN: Select destination page -->
             <div class="logic-editor__row">
               <span class="logic-editor__label">Then go to</span>
               <mat-form-field appearance="outline" class="logic-editor__field">

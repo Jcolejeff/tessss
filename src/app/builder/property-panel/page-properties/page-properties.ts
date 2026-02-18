@@ -29,43 +29,24 @@ import {
   styleUrl: './page-properties.scss',
 })
 export class PagePropertiesComponent {
-  // ============================================
-  // INPUTS
-  // ============================================
   readonly page = input.required<Page>();
   readonly blocks = input.required<Record<string, FormBlock>>();
   readonly pages = input.required<readonly Page[]>();
 
-  // ============================================
-  // OUTPUTS
-  // ============================================
   readonly titleChanged = output<string>();
   readonly logicChanged = output<PageLogicRouter | undefined>();
 
   private readonly _dialog = inject(MatDialog);
 
-  // ============================================
-  // STATE
-  // ============================================
-
-  /** Derived from the page input, locally editable. */
   protected readonly title = linkedSignal(() => this.page().title);
 
-  /** Number of logic rules on this page */
   protected readonly ruleCount = computed(() => this.page().logic?.rules?.length ?? 0);
 
-  // ============================================
-  // ACTIONS
-  // ============================================
   onTitleChange(value: string): void {
     this.title.set(value);
     this.titleChanged.emit(value);
   }
 
-  /**
-   * Opens the Page Logic Editor modal with the current page's logic,
-   * available blocks, and destination pages.
-   */
   protected openLogicEditor(): void {
     const data: PageLogicEditorData = {
       logic: this.page().logic,

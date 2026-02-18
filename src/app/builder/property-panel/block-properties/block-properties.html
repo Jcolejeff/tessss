@@ -1,5 +1,4 @@
 <div class="block-props">
-  <!-- Type Selector -->
   <header class="block-props__header">
     <div class="block-props__type-selector">
       <mat-form-field appearance="outline" class="block-props__field">
@@ -15,7 +14,6 @@
     </div>
   </header>
 
-  <!-- Common: Label -->
   <section class="block-props__section">
     <mat-form-field appearance="outline" class="block-props__field block-props__field--spaced">
       <mat-label>Question Label</mat-label>
@@ -24,7 +22,6 @@
              (input)="onLabelChange(labelInput.value)">
     </mat-form-field>
 
-    <!-- Conditional: Placeholder -->
     @if (showPlaceholder(block().type)) {
       <mat-form-field appearance="outline" class="block-props__field">
         <mat-label>Placeholder</mat-label>
@@ -37,7 +34,6 @@
 
   <mat-divider></mat-divider>
 
-  <!-- Conditional: Required -->
   @if (showRequired(block().type)) {
     <section class="block-props__section">
       <div class="block-props__toggle-row">
@@ -50,7 +46,6 @@
     </section>
   }
 
-  <!-- Conditional: Selection Editor (choices + allow multiple) -->
   @if (showSelection(block().type)) {
     <mat-divider></mat-divider>
     <app-selection-props-editor [block]="block()" (propertiesChanged)="onSelectionPropertiesChanged($event)" />

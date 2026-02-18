@@ -24,7 +24,6 @@
           <h1 class="runner-title">{{ currentPage()?.title }}</h1>
         </header>
 
-        <!-- Form -->
         <form [formGroup]="pageForm()" class="runner-form">
 
           @for (block of currentBlocks(); track block.id) {
@@ -35,7 +34,7 @@
 
         </form>
 
-        <!-- Footer / Navigation -->
+        <!-- Navigation -->
         <footer class="runner-footer">
           @if (hasHistory()) {
             <button mat-button
@@ -59,10 +58,5 @@
 
       </div>
     </main>
-
-    <!-- Branding Footer -->
-    <div class="runner-branding">
-      Powered by <strong>Evona</strong>
-    </div>
   }
 </div>

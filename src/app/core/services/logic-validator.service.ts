@@ -2,10 +2,6 @@ import { Injectable, computed, inject } from '@angular/core';
 import { FormStoreService } from './form-store.service';
 import { Page, PageLogicRouter } from '../models/form.schema';
 
-// =================================================================
-// TYPES
-// =================================================================
-
 export interface LogicEdge {
   readonly fromPageId: string;
   readonly toPageId: string;
@@ -19,20 +15,12 @@ export interface LogicValidationResult {
   readonly warnings: readonly string[];
 }
 
-// =================================================================
-// SERVICE
-// =================================================================
-
 @Injectable({
   providedIn: 'root',
 })
 export class LogicValidatorService {
   private readonly _store = inject(FormStoreService);
 
-  /**
-   * Computed signal: all edges in the page graph.
-   * Includes rule-based, fallback, and sequential (implicit) edges.
-   */
   readonly edges = computed<LogicEdge[]>(() => {
     const pages = this._store.pages();
     const edges: LogicEdge[] = [];
@@ -83,9 +71,6 @@ export class LogicValidatorService {
     return edges;
   });
 
-  /**
-   * Computed signal: validates the entire page graph for infinite loops.
-   */
   readonly validation = computed<LogicValidationResult>(() => {
     const pages = this._store.pages();
     const edges = this.edges();
@@ -113,14 +98,6 @@ export class LogicValidatorService {
     };
   });
 
-  // =================================================================
-  // CYCLE DETECTION (DFS-based)
-  // =================================================================
-
-  /**
-   * Detects cycles in the page graph using iterative DFS with coloring.
-   * Returns an array of cycles, where each cycle is an array of page IDs.
-   */
   private _detectCycles(pages: readonly Page[], edges: readonly LogicEdge[]): string[][] {
     // Build adjacency list
     const adjacency = new Map<string, string[]>();
@@ -132,7 +109,7 @@ export class LogicValidatorService {
     }
 
     const WHITE = 0; // Not visited
-    const GRAY = 1;  // In current DFS path
+    const GRAY = 1; // In current DFS path
     const BLACK = 2; // Fully processed
 
     const color = new Map<string, number>();

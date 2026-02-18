@@ -417,8 +417,7 @@ User navigates to "/preview/:id"
 | `_form` | `signal<FormDefinition>` | The currently loaded form |
 | `_activePageId` | `signal<string \| null>` | ID of the selected page |
 | `_activeBlockId` | `signal<string \| null>` | ID of the selected block |
-| `_hydrated` | `signal<boolean>` | Gates auto-save until form is fully loaded |
-| `_saveStatus` | `signal<'idle' \| 'saving' \| 'saved' \| 'error'>` | Current save state |
+| `_hydrated` | `signal<boolean>` | Gates auto-save until form is fully loaded  | `signal<'idle' \| 'saving' \| 'saved' \| 'error'>` | Current save state |
 
 #### Public Readonly Accessors
 
@@ -426,8 +425,7 @@ User navigates to "/preview/:id"
 |---|---|
 | `form` | `Signal<FormDefinition>` |
 | `activePageId` | `Signal<string \| null>` |
-| `activeBlockId` | `Signal<string \| null>` |
-| `saveStatus` | `Signal<'idle' \| 'saving' \| 'saved' \| 'error'>` |
+| `activeBlockId` | `Signal<string \| null>`  | `Signal<'idle' \| 'saving' \| 'saved' \| 'error'>` |
 
 #### Computed Signals
 
@@ -445,11 +443,8 @@ User navigates to "/preview/:id"
 Converts `_form` signal to an observable via `toObservable()`, then:
 1. Filters: only emit if `_hydrated()` is true
 2. Debounces: 500ms
-3. Sets `_saveStatus` to `'saving'`
-4. Calls `FormDataService.saveForm$(form)`
-5. On success: sets `_saveStatus` to `'saved'`
-6. On error: logs and sets `_saveStatus` to `'error'`
-7. Cleans up with `takeUntilDestroyed`
+3. Calls `FormDataService.saveForm$(form)`
+4. Cleans up with `takeUntilDestroyed`
 
 #### Selection Actions
 

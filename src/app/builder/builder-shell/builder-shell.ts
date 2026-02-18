@@ -33,7 +33,6 @@ export class BuilderShell {
   private readonly _dialog = inject(MatDialog);
 
   readonly form = this._store.form;
-  readonly saveStatus = this._store.saveStatus;
 
   openBranchingOverview(): void {
     this._dialog.open(BranchingOverviewComponent, {

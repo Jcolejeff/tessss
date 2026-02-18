@@ -42,7 +42,6 @@ import { hasMultipleSelection } from '../../../../../core/models/block-type.util
 export class SelectionPropsEditor {
   readonly block = input.required<FormBlock>();
 
-  /** Emits partial property changes to the parent */
   readonly propertiesChanged = output<Partial<BlockProperties>>();
 
   private readonly _fb = inject(FormBuilder);
@@ -50,7 +49,6 @@ export class SelectionPropsEditor {
 
   protected readonly choicesArray: FormArray = this._fb.array([]);
 
-  /** Typed accessor for template — avoids $any() cast on AbstractControl. */
   protected get typedChoices(): FormGroup[] {
     return this.choicesArray.controls as FormGroup[];
   }
@@ -63,7 +61,6 @@ export class SelectionPropsEditor {
   protected readonly showMultipleToggle = hasMultipleSelection;
 
   constructor() {
-    // Sync choices when block changes
     effect(() => {
       const currentBlock = this.block();
       untracked(() => {
@@ -73,7 +70,6 @@ export class SelectionPropsEditor {
       });
     });
 
-    // Emit choice changes to parent
     this.choicesArray.valueChanges
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe((choices) => {
@@ -90,9 +86,6 @@ export class SelectionPropsEditor {
       });
   }
 
-  // ============================================
-  // ACTIONS
-  // ============================================
   onAllowMultipleChange(value: boolean): void {
     this.allowMultipleSelection.set(value);
     this.propertiesChanged.emit({ allowMultipleSelection: value });
@@ -117,16 +110,16 @@ export class SelectionPropsEditor {
     this.choicesArray.insert(event.currentIndex, control);
   }
 
-  // ============================================
-  // PRIVATE
-  // ============================================
   private _syncChoices(properties: SelectionProperties): void {
     const newChoices = properties.choices ?? [];
     const currentIds = this.choicesArray.value.map((c: { id: string }) => c.id);
     const newIds = newChoices.map((c) => c.id);
 
-    // Compare IDs only — avoids unnecessary FormArray rebuilds
-    if (currentIds.length === newIds.length && currentIds.every((id: string, i: number) => id === newIds[i])) return;
+    if (
+      currentIds.length === newIds.length &&
+      currentIds.every((id: string, i: number) => id === newIds[i])
+    )
+      return;
 
     this.choicesArray.clear({ emitEvent: false });
     newChoices.forEach((choice) => {

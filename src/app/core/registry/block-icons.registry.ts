@@ -1,7 +1,6 @@
 import { BlockType } from '../models/form.schema';
 
 export const BLOCK_ICONS: Record<BlockType, string> = {
-  // Input Types
   short_text: 'short_text',
   long_text: 'notes',
   email: 'email',
@@ -10,19 +9,12 @@ export const BLOCK_ICONS: Record<BlockType, string> = {
   date: 'event',
   file_upload: 'cloud_upload',
   time: 'schedule',
-
-  // Selection Types
   dropdown: 'arrow_drop_down_circle',
   checkboxes: 'check_box',
   radio_boxes: 'radio_button_checked',
-
-  // Cosmetic Flow
   form_notification: 'emoji_events',
 };
 
-/**
- * Helper function to get icon with fallback
- */
 export function getBlockIcon(type: BlockType): string {
   return BLOCK_ICONS[type] || 'widgets';
 }

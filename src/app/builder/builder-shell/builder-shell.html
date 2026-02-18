@@ -20,22 +20,6 @@
       <button mat-icon-button (click)="openBranchingOverview()" title="Flow Overview">
         <mat-icon>account_tree</mat-icon>
       </button>
-      <span class="save-status">
-        @switch (saveStatus()) {
-          @case ('saving') {
-            <mat-icon class="save-status__icon save-status__icon--saving">sync</mat-icon>
-            <span class="save-status__text">Saving...</span>
-          }
-          @case ('saved') {
-            <mat-icon class="save-status__icon save-status__icon--saved">cloud_done</mat-icon>
-            <span class="save-status__text">Saved</span>
-          }
-          @case ('error') {
-            <mat-icon class="save-status__icon save-status__icon--error">cloud_off</mat-icon>
-            <span class="save-status__text">Save failed</span>
-          }
-        }
-      </span>
       <button mat-icon-button (click)="openSettings()" title="Form Settings">
         <mat-icon>settings</mat-icon>
       </button>

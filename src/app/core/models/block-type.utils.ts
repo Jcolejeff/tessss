@@ -1,9 +1,5 @@
 import { BlockType } from './form.schema';
 
-/**
- * Capability checks for block types.
- * When adding a new block type, update the relevant sets below.
- */
 
 const INPUT_TYPES: ReadonlySet<BlockType> = new Set([
   'short_text', 'long_text', 'email', 'phone_number', 'number',
