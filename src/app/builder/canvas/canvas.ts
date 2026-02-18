@@ -88,10 +88,13 @@ export class Canvas {
       })
       .afterClosed()
       .pipe(take(1))
-      .subscribe((confirmed) => {
-        if (confirmed) {
-          this._store.deleteBlock(blockId, currentPage.id);
-        }
+      .subscribe({
+        next: (confirmed) => {
+          if (confirmed) {
+            this._store.deleteBlock(blockId, currentPage.id);
+          }
+        },
+        error: (err: unknown) => console.error('Delete block dialog error:', err),
       });
   }
 
@@ -110,10 +113,13 @@ export class Canvas {
     dialogRef
       .afterClosed()
       .pipe(take(1))
-      .subscribe((type: BlockType) => {
-        if (type) {
-          this._store.addBlock(this.activePage()!.id, type);
-        }
+      .subscribe({
+        next: (type: BlockType) => {
+          if (type) {
+            this._store.addBlock(this.activePage()!.id, type);
+          }
+        },
+        error: (err: unknown) => console.error('Add block dialog error:', err),
       });
   }
 }

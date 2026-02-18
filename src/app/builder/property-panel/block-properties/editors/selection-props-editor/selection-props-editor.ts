@@ -9,6 +9,7 @@ import {
   ChangeDetectionStrategy,
   DestroyRef,
 } from '@angular/core';
+import { v4 as uuidv4 } from 'uuid';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, FormBuilder, FormArray, FormGroup } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -47,10 +48,10 @@ export class SelectionPropsEditor {
   private readonly _fb = inject(FormBuilder);
   private readonly _destroyRef = inject(DestroyRef);
 
-  protected readonly choicesArray: FormArray = this._fb.array([]);
+  protected readonly _choicesArray: FormArray = this._fb.array([]);
 
   protected get typedChoices(): FormGroup[] {
-    return this.choicesArray.controls as FormGroup[];
+    return this._choicesArray.controls as FormGroup[];
   }
 
   protected readonly allowMultipleSelection = linkedSignal(() => {
@@ -70,19 +71,22 @@ export class SelectionPropsEditor {
       });
     });
 
-    this.choicesArray.valueChanges
+    this._choicesArray.valueChanges
       .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe((choices) => {
-        const block = this.block();
-        if (isSelectionBlock(block)) {
-          this.propertiesChanged.emit({
-            choices: choices.map((c: { id: string; label: string }) => ({
-              id: c.id,
-              label: c.label,
-              value: c.label,
-            })),
-          });
-        }
+      .subscribe({
+        next: (choices) => {
+          const block = this.block();
+          if (isSelectionBlock(block)) {
+            this.propertiesChanged.emit({
+              choices: choices.map((c: { id: string; label: string }) => ({
+                id: c.id,
+                label: c.label,
+                value: c.label,
+              })),
+            });
+          }
+        },
+        error: (err: unknown) => console.error('Choices form changes error:', err),
       });
   }
 
@@ -92,27 +96,27 @@ export class SelectionPropsEditor {
   }
 
   addChoice(): void {
-    const id = `choice_${Math.random().toString(36).substring(2, 9)}`;
-    this.choicesArray.push(
+    const id = `choice_${uuidv4()}`;
+    this._choicesArray.push(
       this._fb.group({ id: [id], label: ['New Option'], value: ['New Option'] }),
     );
   }
 
   removeChoice(index: number): void {
-    this.choicesArray.removeAt(index);
+    this._choicesArray.removeAt(index);
   }
 
   reorderChoice(event: CdkDragDrop<unknown[]>): void {
     if (event.previousIndex === event.currentIndex) return;
 
-    const control = this.choicesArray.at(event.previousIndex);
-    this.choicesArray.removeAt(event.previousIndex, { emitEvent: false });
-    this.choicesArray.insert(event.currentIndex, control);
+    const control = this._choicesArray.at(event.previousIndex);
+    this._choicesArray.removeAt(event.previousIndex, { emitEvent: false });
+    this._choicesArray.insert(event.currentIndex, control);
   }
 
   private _syncChoices(properties: SelectionProperties): void {
     const newChoices = properties.choices ?? [];
-    const currentIds = this.choicesArray.value.map((c: { id: string }) => c.id);
+    const currentIds = this._choicesArray.value.map((c: { id: string }) => c.id);
     const newIds = newChoices.map((c) => c.id);
 
     if (
@@ -121,9 +125,9 @@ export class SelectionPropsEditor {
     )
       return;
 
-    this.choicesArray.clear({ emitEvent: false });
+    this._choicesArray.clear({ emitEvent: false });
     newChoices.forEach((choice) => {
-      this.choicesArray.push(
+      this._choicesArray.push(
         this._fb.group({ id: [choice.id], label: [choice.label], value: [choice.value] }),
         { emitEvent: false },
       );

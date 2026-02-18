@@ -1235,16 +1235,12 @@ All services use `inject()` function (no constructor injection). Here is who inj
 
 5. **Adding a new block type:**
    - Add type to `BlockType` union in `form.schema.ts`
-   - Add properties interface if needed
-   - Add to `BLOCK_DEFINITIONS` in `block-definition.registry.ts`
-   - Add to `BLOCK_ICONS` in `block-icons.registry.ts`
-   - Add defaults in `BlockFactoryService._getDefaultProperties()`
-   - Add type to relevant sets in `block-type.utils.ts`
-   - Create a block renderer in `canvas/block-renderers/`
-   - Add a `@case` in `canvas.html`
-   - Add a `@case` in `block-runner.html`
+   - Add a properties interface if needed in `form.schema.ts` (and update `BlockProperties` union)
+   - Add a single entry to `BLOCK_DEFINITIONS` in `block-definition.registry.ts` 
+   - Create a block renderer component in `canvas/block-renderers/`
+   - Add a `@case` in `canvas.html` pointing to the new renderer
+   - Add a `@case` in `block-runner.html` for the form runner
 
 6. **Adding a new condition operator:**
-   - Add to `ConditionOperator` type in `form.schema.ts`
-   - Add evaluation logic in `LogicEvaluatorService._evaluateCondition()`
-   - Add to `OPERATOR_OPTIONS` in `page-logic-editor.ts`
+   - Add the new operator string literal to the `ConditionOperator` union in `form.schema.ts`
+   - Add a single entry to `OPERATOR_DEFINITIONS` in `operator-definition.registry.ts` — set `label`, `requiresValue`, and implement `evaluate()`.

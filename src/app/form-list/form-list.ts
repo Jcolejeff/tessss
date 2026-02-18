@@ -30,8 +30,9 @@ export class FormListComponent {
     this._dataService
       .createForm$()
       .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe((form) => {
-        this._router.navigate(['/edit', form.id]);
+      .subscribe({
+        next: (form) => this._router.navigate(['/edit', form.id]),
+        error: (err: unknown) => console.error('Failed to create form:', err),
       });
   }
 }

@@ -182,7 +182,7 @@ export class MockDataService {
     const form: FormDefinition = {
       id: `form_${uuidv4()}`,
       title: 'Untitled Form',
-      workspaceId: 'default',
+      workspaceId: 'ws_001',
       pages: [{ id: firstPageId, title: 'Start', blockIds: [] }],
       blocks: {},
       settings: {

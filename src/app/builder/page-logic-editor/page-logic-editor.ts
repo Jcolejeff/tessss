@@ -25,7 +25,7 @@ import {
   FormBlock,
   Page,
 } from '../../core/models/form.schema';
-
+import { OPERATOR_DEFINITIONS } from '../../core/registry/operator-definition.registry';
 
 export interface PageLogicEditorData {
   readonly logic: PageLogicRouter | undefined;
@@ -33,24 +33,6 @@ export interface PageLogicEditorData {
   readonly pages: readonly Page[];
   readonly currentPageId: string;
 }
-export interface OperatorOption {
-  readonly value: ConditionOperator;
-  readonly label: string;
-  readonly requiresValue: boolean;
-}
-
-export const OPERATOR_OPTIONS: readonly OperatorOption[] = [
-  { value: 'is_equal_to', label: 'Is equal to', requiresValue: true },
-  { value: 'is_not_equal_to', label: 'Is not equal to', requiresValue: true },
-  { value: 'contains', label: 'Contains', requiresValue: true },
-  { value: 'does_not_contain', label: 'Does not contain', requiresValue: true },
-  { value: 'begins_with', label: 'Begins with', requiresValue: true },
-  { value: 'ends_with', label: 'Ends with', requiresValue: true },
-  { value: 'is_empty', label: 'Is empty', requiresValue: false },
-  { value: 'is_not_empty', label: 'Is not empty', requiresValue: false },
-  { value: 'greater_than', label: 'Greater than', requiresValue: true },
-  { value: 'less_than', label: 'Less than', requiresValue: true },
-];
 
 export interface MutableCondition {
   id: string;
@@ -97,7 +79,7 @@ export class PageLogicEditorComponent {
     this._data.pages.filter((p) => p.id !== this._data.currentPageId),
   );
 
-  protected readonly operatorOptions = OPERATOR_OPTIONS;
+  protected readonly operatorOptions = OPERATOR_DEFINITIONS;
 
   protected readonly rules = signal<MutableRule[]>(this._initRulesFromLogic(this._data.logic));
 
@@ -255,8 +237,7 @@ export class PageLogicEditorComponent {
   }
 
   protected operatorRequiresValue(operator: ConditionOperator): boolean {
-    const option = OPERATOR_OPTIONS.find((o) => o.value === operator);
-    return option?.requiresValue ?? true;
+    return OPERATOR_DEFINITIONS.find((o) => o.value === operator)?.requiresValue ?? true;
   }
 
   protected onConditionValueInput(ruleId: string, conditionId: string, event: Event): void {

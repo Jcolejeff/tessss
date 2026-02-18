@@ -65,12 +65,15 @@ export class PagePropertiesComponent {
     dialogRef
       .afterClosed()
       .pipe(take(1))
-      .subscribe((result: PageLogicRouter | undefined) => {
-        if (!result) return;
+      .subscribe({
+        next: (result: PageLogicRouter | undefined) => {
+          if (!result) return;
 
-        // If the user saved with zero rules and no fallback, clear logic entirely
-        const logic = result.rules.length > 0 || result.fallbackPageId ? result : undefined;
-        this.logicChanged.emit(logic);
+          // If the user saved with zero rules and no fallback, clear logic entirely
+          const logic = result.rules.length > 0 || result.fallbackPageId ? result : undefined;
+          this.logicChanged.emit(logic);
+        },
+        error: (err: unknown) => console.error('Page logic editor dialog error:', err),
       });
   }
 }

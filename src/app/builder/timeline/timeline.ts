@@ -8,7 +8,7 @@ import { take } from 'rxjs';
 
 import { FormStoreService } from '../../core/services/form-store.service';
 import { BlockType, FormBlock, Page } from '../../core/models/form.schema';
-import { getBlockIcon } from '../../core/registry/block-icons.registry';
+import { BLOCK_DEFINITIONS } from '../../core/registry/block-definition.registry';
 import { BlockPickerModal } from './block-picker-modal/block-picker-modal';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 
@@ -108,6 +108,6 @@ export class Timeline {
   }
 
   getIconForType(type: BlockType): string {
-    return getBlockIcon(type);
+    return BLOCK_DEFINITIONS[type]?.icon ?? 'widgets';
   }
 }

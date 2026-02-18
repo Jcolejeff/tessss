@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
 import {
   Page,
-  PageLogicRouter,
   ConditionGroup,
   Condition,
-  ConditionOperator,
   ConditionValue,
 } from '../models/form.schema';
+import { OPERATOR_DEFINITION_MAP } from '../registry/operator-definition.registry';
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +19,6 @@ export class LogicEvaluatorService {
     if (page.logic?.rules) {
       for (const rule of page.logic.rules) {
         if (this._evaluateConditionGroup(rule.conditionGroup, answers)) {
-          // Rule matched! Return destination.
           if (rule.action.type === 'go_to_page') {
             return rule.action.destinationPageId;
           }
@@ -28,18 +26,15 @@ export class LogicEvaluatorService {
       }
     }
 
-    // 2. Evaluate Fallback (Explicit)
     if (page.logic?.fallbackPageId) {
       return page.logic.fallbackPageId;
     }
 
-    // 3. Fallback (Sequential: Next page in array)
     const currentIndex = formPages.findIndex((p) => p.id === page.id);
     if (currentIndex > -1 && currentIndex < formPages.length - 1) {
       return formPages[currentIndex + 1].id;
     }
 
-    // End of form
     return null;
   }
 
@@ -61,49 +56,11 @@ export class LogicEvaluatorService {
     condition: Condition,
     answers: Record<string, ConditionValue | string[]>,
   ): boolean {
-    const userAnswer = answers[condition.triggerBlockId];
-    const ruleValue = condition.value;
-
-    const val = userAnswer ?? '';
-
-    switch (condition.operator) {
-      case 'is_equal_to':
-        return val == ruleValue;
-      case 'is_not_equal_to':
-        return val != ruleValue;
-
-      case 'contains':
-        return String(val).toLowerCase().includes(String(ruleValue).toLowerCase());
-      case 'does_not_contain':
-        return !String(val).toLowerCase().includes(String(ruleValue).toLowerCase());
-      case 'begins_with':
-        return String(val).toLowerCase().startsWith(String(ruleValue).toLowerCase());
-      case 'ends_with':
-        return String(val).toLowerCase().endsWith(String(ruleValue).toLowerCase());
-
-      case 'is_empty':
-        return (
-          val === '' ||
-          val === null ||
-          val === undefined ||
-          (Array.isArray(val) && val.length === 0)
-        );
-      case 'is_not_empty':
-        return !(
-          val === '' ||
-          val === null ||
-          val === undefined ||
-          (Array.isArray(val) && val.length === 0)
-        );
-
-      case 'greater_than':
-        return Number(val) > Number(ruleValue);
-      case 'less_than':
-        return Number(val) < Number(ruleValue);
-
-      default:
-        console.warn(`Unknown operator: ${condition.operator}`);
-        return false;
+    const definition = OPERATOR_DEFINITION_MAP[condition.operator];
+    if (!definition) {
+      console.warn(`Unknown operator: ${condition.operator}`);
+      return false;
     }
+    return definition.evaluate(answers[condition.triggerBlockId], condition.value);
   }
 }

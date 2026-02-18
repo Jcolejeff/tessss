@@ -8,14 +8,6 @@ const INPUT_TYPE_MAP: Record<string, string> = {
   number: 'number',
 };
 
-const PLACEHOLDER_MAP: Record<string, string> = {
-  short_text: 'Type here...',
-  long_text: 'Type long answer here...',
-  email: 'name@example.com',
-  phone_number: '+1 (555) 000-0000',
-  number: '0',
-};
-
 @Component({
   selector: 'app-input-block-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +23,6 @@ export class InputBlockPreview {
 
   protected getPlaceholder(): string {
     const props = this.block().properties;
-    const placeholder = props.kind === 'input' ? props.placeholder : undefined;
-    return placeholder || PLACEHOLDER_MAP[this.block().type] || 'Type here...';
+    return props.kind === 'input' ? (props.placeholder ?? '') : '';
   }
 }
